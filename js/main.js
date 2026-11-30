@@ -133,6 +133,23 @@ if (profileText) {
   observer.observe(profileText);
 }
 
+// Style 写真の時間差アニメーション
+const styleImages = document.querySelectorAll(".style__img");
+
+styleImages.forEach((image, index) => {
+  image.classList.add("style-reveal");
+  image.style.setProperty("--reveal-delay", `${index * 0.25}s`);
+  observer.observe(image);
+});
+
+// Style 背景装飾のアニメーション
+const styleSection = document.querySelector(".style");
+
+if (styleSection) {
+  styleSection.classList.add("style-decoration-reveal");
+  observer.observe(styleSection);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");

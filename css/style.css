@@ -1731,6 +1731,67 @@ main {
   height: auto;
 }
 
+/* =========================
+  Style - Animation
+========================= */
+
+/* 写真の時間差アニメーション */
+.style__img.style-reveal {
+  opacity: 0;
+  translate: 0 16px;
+
+  transition:
+    opacity 1.6s ease var(--reveal-delay, 0s),
+    translate 1.6s ease var(--reveal-delay, 0s),
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.style__img.style-reveal.is-show {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 左右の背景装飾 */
+.style.style-decoration-reveal::before,
+.style.style-decoration-reveal::after {
+  opacity: 0;
+  transition: opacity 2.5s ease;
+}
+
+.style.style-decoration-reveal::before {
+  transition-delay: 0.3s;
+}
+
+.style.style-decoration-reveal::after {
+  transition-delay: 0.8s;
+}
+
+/* 背景装飾の表示 */
+.style.style-decoration-reveal.is-show::before,
+.style.style-decoration-reveal.is-show::after {
+  opacity: 0.4;
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .style__img.style-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .style.style-decoration-reveal::before,
+  .style.style-decoration-reveal::after {
+    transition: none;
+  }
+
+  .style.style-decoration-reveal.is-show::before,
+  .style.style-decoration-reveal.is-show::after {
+    transition: none;
+  }
+}
+
 /* ライトボックス */
 .lightbox {
   position: fixed;
@@ -3316,6 +3377,12 @@ main {
     position: relative;
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  /* Style 背景装飾のアニメーション */
+  .style.style-decoration-reveal.is-show::before,
+  .style.style-decoration-reveal.is-show::after {
+    opacity: 0.3;
   }
 
   /* Flow */
