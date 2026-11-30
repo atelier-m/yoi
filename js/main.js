@@ -214,6 +214,47 @@ if (reserveContent) {
   observer.observe(reserveContent);
 }
 
+// Menu Hero アニメーション
+const menuHero = document.querySelector(".menu-hero");
+
+if (menuHero) {
+  menuHero.classList.add("menu-hero-reveal");
+  observer.observe(menuHero);
+}
+
+// 着付けメニュー 上部の装飾
+const menuDecorations = document.querySelectorAll(
+  ".adult__decoration, .children__decoration",
+);
+
+menuDecorations.forEach((decoration) => {
+  decoration.classList.add("menu-decoration-reveal");
+  observer.observe(decoration);
+});
+
+// 着付けメニュー 料金一覧
+const dressingMenuLists = document.querySelectorAll(
+  ".menu-section--adult .menu-list, .menu-section--children .menu-list",
+);
+
+dressingMenuLists.forEach((list) => {
+  const items = list.querySelectorAll(".menu-item");
+
+  items.forEach((item, index) => {
+    item.classList.add("dressing-menu-reveal");
+    item.style.setProperty("--menu-delay", `${index * 0.15}s`);
+    observer.observe(item);
+  });
+});
+
+// 着付けメニュー 写真
+const dressingMenuImages = document.querySelectorAll(".menu-layout__image");
+
+dressingMenuImages.forEach((image) => {
+  image.classList.add("menu-image-reveal");
+  observer.observe(image);
+});
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
