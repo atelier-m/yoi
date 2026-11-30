@@ -42,6 +42,31 @@ sectionHeadings.forEach((heading) => {
   observer.observe(heading);
 });
 
+// Concept 写真のマスクアニメーション
+const conceptVisual = document.querySelector(".concept__visual");
+
+if (conceptVisual) {
+  conceptVisual.classList.add("concept-reveal");
+  observer.observe(conceptVisual);
+}
+
+// Service 時間差アニメーション
+const serviceItems = document.querySelectorAll(".service__list li");
+
+serviceItems.forEach((item, index) => {
+  item.classList.add("service-reveal");
+  item.style.transitionDelay = `${index * 0.15}s`;
+  observer.observe(item);
+});
+
+// Service 写真のアニメーション
+const serviceImage = document.querySelector(".service__image");
+
+if (serviceImage) {
+  serviceImage.classList.add("service-image-reveal");
+  observer.observe(serviceImage);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
