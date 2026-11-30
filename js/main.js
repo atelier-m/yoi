@@ -67,6 +67,31 @@ if (serviceImage) {
   observer.observe(serviceImage);
 }
 
+// Menu 料金一覧の時間差アニメーション
+const menuItems = document.querySelectorAll(".menu__item");
+
+menuItems.forEach((item, index) => {
+  item.classList.add("menu-reveal");
+  item.style.transitionDelay = `${index * 0.2}s`;
+  observer.observe(item);
+});
+
+// Menu 桜の装飾アニメーション
+const menuSection = document.querySelector(".menu");
+
+if (menuSection) {
+  menuSection.classList.add("menu-sakura-reveal");
+  observer.observe(menuSection);
+}
+
+// Menu 詳細ボタンのアニメーション
+const menuButton = document.querySelector(".menu__detail-link");
+
+if (menuButton) {
+  menuButton.classList.add("menu-button-reveal");
+  observer.observe(menuButton);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");

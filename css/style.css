@@ -1025,6 +1025,61 @@ main {
 }
 
 /* =========================
+  Menu - Animation
+========================= */
+
+/* 料金一覧 */
+.menu-reveal {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.menu-reveal.is-show {
+  opacity: 1;
+}
+
+/* 左右の桜の装飾 */
+.menu-sakura-reveal::before,
+.menu-sakura-reveal::after {
+  opacity: 0;
+  transition: opacity 2.5s ease;
+}
+
+.menu-sakura-reveal::before {
+  transition-delay: 0.3s;
+}
+
+.menu-sakura-reveal::after {
+  transition-delay: 0.8s;
+}
+
+.menu-sakura-reveal.is-show::before,
+.menu-sakura-reveal.is-show::after {
+  opacity: 1;
+}
+
+/* メニュー詳細ボタン */
+.menu-button-reveal {
+  opacity: 0;
+  transition: opacity 1.4s ease 0.5s;
+}
+
+.menu-button-reveal.is-show {
+  opacity: 1;
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .menu-reveal,
+  .menu-sakura-reveal::before,
+  .menu-sakura-reveal::after,
+  .menu-button-reveal {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* =========================
   Area
 ========================= */
 
