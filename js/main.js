@@ -206,6 +206,14 @@ if (faqImage) {
   observer.observe(faqImage);
 }
 
+// Reserve 締めくくりのアニメーション
+const reserveContent = document.querySelector(".reserve > .container");
+
+if (reserveContent) {
+  reserveContent.classList.add("reserve-reveal");
+  observer.observe(reserveContent);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
