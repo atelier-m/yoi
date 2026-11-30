@@ -84,10 +84,9 @@ img {
 
 .section__label {
   margin: 0 0 14px;
-  color: var(--silver-deep);
+  color: #94743d;
   font-size: 13px;
   letter-spacing: 0.18em;
-  color: #68778a;
   text-align: center;
 }
 
@@ -100,12 +99,62 @@ img {
 
   margin: 14px auto 0;
 
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(28, 47, 74, 0.12),
-    transparent
-  );
+  background: linear-gradient(to right, transparent, #b49a62, transparent);
+}
+
+/* =========================
+  見出しアニメーション
+========================= */
+
+/* 表示前 */
+.heading-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+/* 英語見出し・日本語見出しの表示 */
+.heading-reveal.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 日本語見出しの表示を遅らせる */
+.section__title.heading-reveal,
+.menu-heading__title.heading-reveal {
+  transition-delay: 0.4s;
+}
+
+/* 見出しラインの表示前 */
+.section__label.heading-reveal::after,
+.menu-heading__en.heading-reveal::after {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition:
+    opacity 1.4s ease,
+    transform 1.4s ease;
+  transition-delay: 0.3s;
+}
+
+/* 見出しラインの表示 */
+.section__label.heading-reveal.is-show::after,
+.menu-heading__en.heading-reveal.is-show::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .heading-reveal,
+  .section__label.heading-reveal::after,
+  .menu-heading__en.heading-reveal::after {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .section__title {
@@ -526,7 +575,7 @@ main {
   transform: translateY(-50%);
 }
 
-.hero__title span {
+.hero__title > span {
   writing-mode: vertical-rl;
   text-orientation: upright;
   white-space: nowrap;
@@ -595,6 +644,31 @@ main {
   line-height: 1.8;
   color: var(--text-soft);
   text-align: center;
+}
+
+/* ヒーロータイトルの文字アニメーション */
+.hero__title .hero__letter {
+  display: inline;
+  opacity: 0;
+  animation: heroLetterReveal 0.9s ease forwards;
+}
+
+@keyframes heroLetterReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .hero__title .hero__letter {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 /* =========================
@@ -2290,7 +2364,7 @@ main {
     transform: translateY(-50%);
   }
 
-  .hero__title span {
+  .hero__title > span {
     writing-mode: vertical-rl;
     text-orientation: upright;
     white-space: nowrap;

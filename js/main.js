@@ -32,6 +32,16 @@ const observer = new IntersectionObserver(
 
 strengthItems.forEach((item) => observer.observe(item));
 
+// 各セクションの見出しのスクロール表示
+const sectionHeadings = document.querySelectorAll(
+  ".section__label, .section__title, .menu-heading__en, .menu-heading__title, .reserve__title",
+);
+
+sectionHeadings.forEach((heading) => {
+  heading.classList.add("heading-reveal");
+  observer.observe(heading);
+});
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
@@ -181,6 +191,44 @@ if (reserveSection && fixedLineButton) {
     passive: true,
   });
 
+  // ヒーロータイトルの一文字ずつ表示
+  document
+    .querySelectorAll(".hero__title > span")
+    .forEach((line, lineIndex) => {
+      const characters = Array.from(line.textContent);
+      const offset = lineIndex === 0 ? 0 : 5;
+
+      line.textContent = "";
+
+      characters.forEach((character, index) => {
+        const letter = document.createElement("span");
+
+        letter.className = "hero__letter";
+        letter.textContent = character;
+        letter.style.animationDelay = `${(offset + index) * 0.17}s`;
+
+        line.appendChild(letter);
+      });
+    });
+
   // ページ読み込み時にも判定
   updateFixedLine();
 }
+
+// ヒーロータイトルの一文字ずつ表示
+document.querySelectorAll(".hero__title > span").forEach((line, lineIndex) => {
+  const characters = Array.from(line.textContent);
+  const offset = lineIndex === 0 ? 0 : 5;
+
+  line.textContent = "";
+
+  characters.forEach((character, index) => {
+    const letter = document.createElement("span");
+
+    letter.className = "hero__letter";
+    letter.textContent = character;
+    letter.style.animationDelay = `${(offset + index) * 0.17}s`;
+
+    line.appendChild(letter);
+  });
+});

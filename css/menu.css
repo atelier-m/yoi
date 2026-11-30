@@ -108,7 +108,19 @@
   font-size: 12px;
   letter-spacing: 0.18em;
 
-  color: var(--silver-deep);
+  color: #94743d;
+}
+
+.menu-heading__en::after {
+  content: "";
+  display: block;
+
+  width: 72px;
+  height: 1px;
+
+  margin: 14px auto 0;
+
+  background: linear-gradient(to right, transparent, #b49a62, transparent);
 }
 
 .menu-heading__title {
