@@ -595,6 +595,39 @@
   .menu-item__menu {
     font-size: 19px;
   }
+
+  .area-detail__list {
+    max-width: 720px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    border-left: 1px solid var(--line);
+  }
+
+  .area-detail__list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 74px;
+    padding: 20px 16px;
+
+    border-right: 1px solid var(--line);
+  }
+
+  .area-detail__list li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .area-detail__notice {
+    max-width: 720px;
+    padding: 26px 30px;
+  }
+
+  .area__regions {
+    margin-top: 60px;
+  }
 }
 
 /* =========================

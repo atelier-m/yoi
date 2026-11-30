@@ -150,6 +150,62 @@ if (styleSection) {
   observer.observe(styleSection);
 }
 
+// Flow 番号と縦ラインの連続アニメーション
+const flowList = document.querySelector(".flow__list");
+
+if (flowList) {
+  flowList.classList.add("flow-reveal");
+
+  const flowItems = flowList.querySelectorAll(".flow__item");
+
+  flowItems.forEach((item, index) => {
+    item.style.setProperty("--flow-delay", `${index * 1.15}s`);
+  });
+
+  observer.observe(flowList);
+}
+
+// Voice 装飾ラインとリード文のアニメーション
+const voiceHead = document.querySelector(".voice .section-head");
+
+if (voiceHead) {
+  voiceHead.classList.add("voice-head-reveal");
+  observer.observe(voiceHead);
+}
+
+// Voice スライダー全体のアニメーション
+const voiceSlider = document.querySelector(".voice-slider");
+
+if (voiceSlider) {
+  voiceSlider.classList.add("voice-slider-reveal");
+  observer.observe(voiceSlider);
+}
+
+// FAQ 質問・回答の時間差アニメーション
+const faqItems = document.querySelectorAll(".faq__item");
+
+faqItems.forEach((item, index) => {
+  item.classList.add("faq-reveal");
+  item.style.setProperty("--faq-delay", `${index * 0.25}s`);
+  observer.observe(item);
+});
+
+// FAQ 補足文のアニメーション
+const faqNote = document.querySelector(".faq__note");
+
+if (faqNote) {
+  faqNote.classList.add("faq-note-reveal");
+  observer.observe(faqNote);
+}
+
+// FAQ 写真のアニメーション
+const faqImage = document.querySelector(".faq__image");
+
+if (faqImage) {
+  faqImage.classList.add("faq-image-reveal");
+  observer.observe(faqImage);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");

@@ -1976,6 +1976,60 @@ main {
 }
 
 /* =========================
+  Flow - Animation
+========================= */
+
+/* 番号と説明文の初期状態 */
+.flow-reveal .flow__num,
+.flow-reveal .flow__content {
+  opacity: 0;
+  scale: 0.92;
+  transform-origin: left top;
+
+  transition:
+    opacity 0.65s cubic-bezier(0.2, 0.75, 0.3, 1),
+    scale 0.65s cubic-bezier(0.2, 0.75, 0.3, 1);
+
+  transition-delay: var(--flow-delay, 0s);
+}
+
+/* 番号と説明文の表示 */
+.flow-reveal.is-show .flow__num,
+.flow-reveal.is-show .flow__content {
+  opacity: 1;
+  scale: 1;
+}
+
+/* 縦ラインの初期状態 */
+.flow-reveal .flow__item:not(:last-child)::after {
+  transform: scaleY(0);
+  transform-origin: top;
+
+  transition: transform 0.55s ease-in-out;
+  transition-delay: calc(var(--flow-delay, 0s) + 0.6s);
+}
+
+/* 縦ラインを上から下へ伸ばす */
+.flow-reveal.is-show .flow__item:not(:last-child)::after {
+  transform: scaleY(1);
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .flow-reveal .flow__num,
+  .flow-reveal .flow__content {
+    opacity: 1;
+    scale: 1;
+    transition: none;
+  }
+
+  .flow-reveal .flow__item:not(:last-child)::after {
+    transform: scaleY(1);
+    transition: none;
+  }
+}
+
+/* =========================
   Voice
 ========================= */
 
@@ -2175,6 +2229,83 @@ main {
   background: var(--navy);
 }
 
+/* =========================
+  Voice - Animation
+========================= */
+
+/* 中央の花の装飾 */
+.voice-head-reveal .voice__divider span {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.voice-head-reveal.is-show .voice__divider span {
+  opacity: 1;
+}
+
+/* 左右の装飾ライン */
+.voice-head-reveal .voice__divider::before,
+.voice-head-reveal .voice__divider::after {
+  transform: scaleX(0);
+  transition: transform 1.3s ease 0.35s;
+}
+
+/* 中央から外側へ伸ばす */
+.voice-head-reveal .voice__divider::before {
+  transform-origin: right;
+}
+
+.voice-head-reveal .voice__divider::after {
+  transform-origin: left;
+}
+
+.voice-head-reveal.is-show .voice__divider::before,
+.voice-head-reveal.is-show .voice__divider::after {
+  transform: scaleX(1);
+}
+
+/* リード文 */
+.voice-head-reveal .voice__lead {
+  opacity: 0;
+  transition: opacity 1.4s ease 0.65s;
+}
+
+.voice-head-reveal.is-show .voice__lead {
+  opacity: 1;
+}
+
+/* スライダー全体 */
+.voice-slider-reveal {
+  opacity: 0;
+  translate: 0 12px;
+
+  transition:
+    opacity 1.8s ease 0.9s,
+    translate 1.8s ease 0.9s;
+}
+
+.voice-slider-reveal.is-show {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .voice-head-reveal .voice__divider span,
+  .voice-head-reveal .voice__lead,
+  .voice-slider-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .voice-head-reveal .voice__divider::before,
+  .voice-head-reveal .voice__divider::after {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* PC：お客様の声はHTMLのbr位置で改行 */
 @media screen and (min-width: 769px) {
   .voice-card__text {
@@ -2215,9 +2346,22 @@ main {
 }
 
 .faq__item {
+  position: relative;
   padding: 0 0 34px;
   margin-bottom: 34px;
-  border-bottom: 1px solid rgba(28, 47, 74, 0.08);
+  border-bottom: 1px solid transparent;
+}
+
+/* 質問と回答の区切り線 */
+.faq__item::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(28, 47, 74, 0.08);
+  pointer-events: none;
 }
 
 .faq__q {
@@ -2279,6 +2423,97 @@ main {
     var(--bg-soft) 0%,
     rgba(247, 243, 238, 0) 100%
   );
+}
+
+/* =========================
+  FAQ - Animation
+========================= */
+
+/* 質問 */
+.faq-reveal .faq__q {
+  opacity: 0;
+  translate: 0 6px;
+
+  transition:
+    opacity 0.8s ease,
+    translate 0.8s ease;
+
+  transition-delay: var(--faq-delay, 0s);
+}
+
+/* 回答 */
+.faq-reveal .faq__a {
+  opacity: 0;
+  translate: 0 6px;
+
+  transition:
+    opacity 1.2s ease,
+    translate 1.2s ease;
+
+  transition-delay: calc(var(--faq-delay, 0s) + 0.35s);
+}
+
+/* 質問・回答の表示 */
+.faq-reveal.is-show .faq__q,
+.faq-reveal.is-show .faq__a {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 区切り線 */
+.faq__item.faq-reveal::after {
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 1s ease;
+  transition-delay: calc(var(--faq-delay, 0s) + 0.65s);
+}
+
+.faq__item.faq-reveal.is-show::after {
+  transform: scaleX(1);
+}
+
+/* 補足文 */
+.faq-note-reveal {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.faq-note-reveal.is-show {
+  opacity: 1;
+}
+
+/* 写真 */
+.faq-image-reveal img {
+  opacity: 0;
+  filter: blur(8px);
+
+  transition:
+    opacity 2s ease,
+    filter 2s ease;
+}
+
+.faq-image-reveal.is-show img {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+  .faq-reveal .faq__q,
+  .faq-reveal .faq__a,
+  .faq-note-reveal,
+  .faq-image-reveal img {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    transition: none;
+  }
+
+  .faq__item.faq-reveal::after {
+    transform: none;
+    transition: none;
+  }
 }
 
 .sp-only {
@@ -2921,26 +3156,6 @@ main {
     transform: scale(1.03) translateY(-4px);
   }
 
-  /* faq */
-  .faq__list {
-    max-width: 1100px;
-    margin-inline: auto;
-
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 48px;
-  }
-
-  .faq__item {
-    margin: 0;
-    padding-bottom: 28px;
-  }
-
-  .faq__q,
-  .faq__a {
-    text-align: left;
-  }
-
   /*  Voice */
   .voice__lead {
     margin-top: 18px;
@@ -3008,62 +3223,24 @@ main {
     width: 42px;
   }
 
-  .usage-list {
-    max-width: 700px;
-  }
-
-  .usage-item {
-    padding: 30px 34px;
-  }
-
-  .usage-item__label {
-    font-size: 18px;
-  }
-
-  .usage-item__detail p {
-    font-size: 14px;
-  }
-
-  .area-detail__list {
-    max-width: 720px;
+  /* faq */
+  .faq__list {
+    max-width: 1100px;
+    margin-inline: auto;
 
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-
-    border-left: 1px solid var(--line);
+    gap: 40px 48px;
   }
 
-  .area-detail__list li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 74px;
-    padding: 20px 16px;
-
-    border-right: 1px solid var(--line);
+  .faq__item {
+    margin: 0;
+    padding-bottom: 28px;
   }
 
-  .area-detail__list li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .area-detail__notice {
-    max-width: 720px;
-    padding: 26px 30px;
-  }
-
-  .area__regions {
-    margin-top: 60px;
-  }
-
-  .guide-box {
-    max-width: 720px;
-    padding: 34px 40px;
-  }
-
-  .guide-box p {
-    font-size: 14px;
+  .faq__q,
+  .faq__a {
+    text-align: left;
   }
 
   /* footer */
