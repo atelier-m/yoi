@@ -71,14 +71,14 @@ body:has(.menu-cta) .footer::before {
 .menu-hero::before {
   top: 10px;
   left: 20px;
-  background-image: url("../images/menu_sakura_top_left.png");
+  background-image: url("../images/sakura-outline_1.png");
 }
 
 /* 右下 */
 .menu-hero::after {
   right: 20px;
   bottom: 10px;
-  background-image: url("../images/menu_sakura_bottom_right.png");
+  background-image: url("../images/sakura-outline_1.png");
 }
 
 /* =========================
