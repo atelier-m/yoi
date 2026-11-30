@@ -567,7 +567,7 @@
   768px以下
 ========================= */
 /*  menu */
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .menu-heading {
     margin-bottom: 44px;
   }
@@ -601,7 +601,7 @@
   スマホ：767px以下
 ========================= */
 
-@media (min-width: 767px) {
+@media (max-width: 767px) {
   .menu-hero::before,
   .menu-hero::after {
     width: 180px;
