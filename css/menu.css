@@ -78,7 +78,7 @@ body:has(.menu-cta) .footer::before {
 .menu-hero::after {
   right: 20px;
   bottom: 10px;
-  background-image: url("../images/sakura-outline_1.png");
+  background-image: url("../images/sakura-outline_2.png");
 }
 
 /* =========================
