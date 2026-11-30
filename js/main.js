@@ -92,6 +92,47 @@ if (menuButton) {
   observer.observe(menuButton);
 }
 
+// Area 写真のアニメーション
+const areaVisual = document.querySelector(".area__visual");
+
+if (areaVisual) {
+  areaVisual.classList.add("area-visual-reveal");
+  observer.observe(areaVisual);
+}
+
+// Area 対応地域の時間差アニメーション
+const areaRegions = document.querySelectorAll(".area__region-list li");
+
+areaRegions.forEach((region, index) => {
+  region.classList.add("area-region-reveal");
+  region.style.transitionDelay = `${index * 0.2}s`;
+  observer.observe(region);
+});
+
+// Area 出張費・注意事項のアニメーション
+const areaInfo = document.querySelector(".area__info");
+
+if (areaInfo) {
+  areaInfo.classList.add("area-info-reveal");
+  observer.observe(areaInfo);
+}
+
+// Profile 写真のアニメーション
+const profileImage = document.querySelector(".profile__img");
+
+if (profileImage) {
+  profileImage.classList.add("profile-image-reveal");
+  observer.observe(profileImage);
+}
+
+// Profile 家紋・名前・紹介文のアニメーション
+const profileText = document.querySelector(".profile__text");
+
+if (profileText) {
+  profileText.classList.add("profile-text-reveal");
+  observer.observe(profileText);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
