@@ -255,6 +255,57 @@ dressingMenuImages.forEach((image) => {
   observer.observe(image);
 });
 
+// 追加料金カードのアニメーション
+const usageItems = document.querySelectorAll(".usage-item");
+
+usageItems.forEach((item) => {
+  item.classList.add("usage-reveal");
+  observer.observe(item);
+});
+
+// 出張対応エリア 背景装飾
+const areaDetail = document.querySelector(".area-detail");
+
+if (areaDetail) {
+  areaDetail.classList.add("area-detail-reveal");
+  observer.observe(areaDetail);
+}
+
+// 出張対応エリア 導入文・地図・出張費・注意事項
+const areaDetailElements = document.querySelectorAll(
+  ".area-detail__lead, .area-detail__map, .area-detail__fee, .area-detail__notice",
+);
+
+areaDetailElements.forEach((element) => {
+  element.classList.add("area-detail-content-reveal");
+  observer.observe(element);
+});
+
+// 出張対応エリア 小見出し
+const areaDetailHeadings = document.querySelectorAll(".area-detail__heading");
+
+areaDetailHeadings.forEach((heading) => {
+  heading.classList.add("area-detail-heading-reveal");
+  observer.observe(heading);
+});
+
+// 対応地域の順次表示
+const areaDetailRegions = document.querySelectorAll(".area-detail__list li");
+
+areaDetailRegions.forEach((region, index) => {
+  region.classList.add("area-detail-region-reveal");
+  region.style.setProperty("--region-delay", `${index * 0.18}s`);
+  observer.observe(region);
+});
+
+// Menu Contact アニメーション
+const menuContact = document.querySelector(".menu-cta > .container");
+
+if (menuContact) {
+  menuContact.classList.add("menu-contact-reveal");
+  observer.observe(menuContact);
+}
+
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
