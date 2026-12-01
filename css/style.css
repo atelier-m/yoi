@@ -3455,6 +3455,27 @@ main {
   }
 }
 
+/* タブレットのヘッダー調整 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header__inner {
+    width: calc(100% - 40px);
+  }
+
+  .header__nav {
+    gap: 16px;
+  }
+
+  .header__logo,
+  .header__cta {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .header__cta {
+    padding: 12px 16px;
+  }
+}
+
 /* =========================
   - Smartphone -
 ========================= */

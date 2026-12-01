@@ -14,6 +14,15 @@ menu.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// Escキーでハンバーガーメニューを閉じる
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("is-open")) {
+    toggle.classList.remove("active");
+    menu.classList.remove("is-open");
+    toggle.focus();
+  }
+});
+
 // Strength スクロール表示
 const strengthItems = document.querySelectorAll(".strength__item");
 
