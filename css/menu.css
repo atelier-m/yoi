@@ -810,7 +810,7 @@ body:has(.menu-cta) .footer::before {
 
 .area-detail__notice p {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 2;
   letter-spacing: 0.02em;
   color: var(--text-soft);
@@ -1006,7 +1006,7 @@ body:has(.menu-cta) .footer::before {
 }
 
 .menu-cta .section__text {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* Heroと共通の装飾 */
@@ -1316,7 +1316,7 @@ body:has(.menu-cta) .footer::before {
   }
 
   .area-detail__notice p {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.9;
     letter-spacing: 0;
   }

@@ -14,7 +14,7 @@
   --silver-deep: #68778a;
 
   --text: #2f2b27;
-  --text-soft: #6f6962;
+  --text-soft: #625c55;
 
   --line: #e5dfd7;
   --white: #ffffff;
@@ -903,9 +903,9 @@ main {
 .menu__lead {
   margin-top: 28px;
 
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
-  color: var(--silver-deep);
+  color: var(--text-soft);
 }
 
 /* スマホ専用の改行 */
@@ -976,9 +976,9 @@ main {
 .menu__note {
   margin-top: 28px;
 
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
-  color: var(--silver-deep);
+  color: var(--text-soft);
 }
 
 /* =========================
@@ -1083,10 +1083,10 @@ main {
 /* =========================
   Area
 ========================= */
-
 .area {
   text-align: center;
   position: relative;
+  padding-top: calc(var(--section-space-sp) + 24px);
   padding-bottom: calc(var(--section-space-sp) + 60px);
 }
 
@@ -2039,7 +2039,6 @@ main {
 /* =========================
   Voice
 ========================= */
-
 .voice {
   position: relative;
   overflow: hidden;
@@ -2626,10 +2625,10 @@ main {
 
 .reserve__note {
   margin: 28px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 2;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* =========================
@@ -2858,7 +2857,7 @@ main {
 
 .footer__links a {
   font-size: 12px;
-  color: var(--silver-deep);
+  color: var(--text-soft);
 }
 
 .footer__links a:hover {
@@ -2873,7 +2872,7 @@ main {
   text-align: center;
   margin: 0;
   font-size: 12px;
-  color: var(--silver-deep);
+  color: var(--text-soft);
 }
 
 /* =========================
@@ -3275,6 +3274,10 @@ main {
   }
 
   /*  Voice */
+  .voice.section {
+    padding-top: calc(var(--section-space) + 24px);
+  }
+
   .voice__lead {
     margin-top: 18px;
 
