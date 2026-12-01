@@ -275,11 +275,11 @@ body:has(.menu-cta) .footer::before {
 .menu-item__note {
   margin: 5px 0 0;
 
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   letter-spacing: 0.03em;
 
-  color: var(--silver-deep);
+  color: var(--text-soft);
 }
 
 .menu-item__price {
@@ -998,7 +998,7 @@ body:has(.menu-cta) .footer::before {
 }
 
 .menu-cta .section__label {
-  color: rgba(194, 170, 120, 0.75);
+  color: #c5a66b;
 }
 
 .menu-cta .section__title {
