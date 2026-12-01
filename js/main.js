@@ -159,7 +159,7 @@ if (flowList) {
   const flowItems = flowList.querySelectorAll(".flow__item");
 
   flowItems.forEach((item, index) => {
-    item.style.setProperty("--flow-delay", `${index * 1.15}s`);
+    item.style.setProperty("--flow-delay", `${index * 0.7}s`);
   });
 
   observer.observe(flowList);

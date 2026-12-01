@@ -852,8 +852,8 @@ main {
   opacity: 0;
   translate: 0 15px;
   transition:
-    opacity 1s ease,
-    translate 1s ease;
+    opacity 0.7s ease,
+    translate 0.7s ease;
 }
 
 .service-reveal.is-show {
@@ -1544,7 +1544,7 @@ main {
 /* プロフィール写真 */
 .profile-image-reveal {
   opacity: 0;
-  transition: opacity 2s ease;
+  transition: opacity 1.8s ease;
 }
 
 .profile-image-reveal.is-show {
@@ -1554,7 +1554,7 @@ main {
 /* 家紋 */
 .profile-text-reveal .profile__kamon {
   opacity: 0;
-  transition: opacity 1.5s ease 0.4s;
+  transition: opacity 1.3s ease 0.3s;
 }
 
 .profile-text-reveal.is-show .profile__kamon {
@@ -1567,22 +1567,22 @@ main {
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 1.4s ease,
-    transform 1.4s ease;
+    opacity 1.2s ease,
+    transform 1.2s ease;
 }
 
 /* 名前 */
 .profile-text-reveal h3 {
-  transition-delay: 0.7s;
+  transition-delay: 0.6s;
 }
 
 /* 紹介文 */
 .profile-text-reveal p {
-  transition-delay: 1s;
+  transition-delay: 0.8s;
 }
 
 .profile-text-reveal p + p {
-  transition-delay: 1.25s;
+  transition-delay: 1.05s;
 }
 
 /* 表示時 */
@@ -1994,8 +1994,8 @@ main {
   transform-origin: left top;
 
   transition:
-    opacity 0.65s cubic-bezier(0.2, 0.75, 0.3, 1),
-    scale 0.65s cubic-bezier(0.2, 0.75, 0.3, 1);
+    opacity 0.5s cubic-bezier(0.2, 0.75, 0.3, 1),
+    scale 0.5s cubic-bezier(0.2, 0.75, 0.3, 1);
 
   transition-delay: var(--flow-delay, 0s);
 }
@@ -2012,8 +2012,8 @@ main {
   transform: scaleY(0);
   transform-origin: top;
 
-  transition: transform 0.55s ease-in-out;
-  transition-delay: calc(var(--flow-delay, 0s) + 0.6s);
+  transition: transform 0.35s ease-in-out;
+  transition-delay: calc(var(--flow-delay, 0s) + 0.35s);
 }
 
 /* 縦ラインを上から下へ伸ばす */
@@ -2638,7 +2638,7 @@ main {
 /* 中央の花の装飾 */
 .reserve-reveal .reserve__divider span {
   opacity: 0;
-  transition: opacity 1s ease 0.8s;
+  transition: opacity 1s ease 0.6s;
 }
 
 .reserve-reveal.is-show .reserve__divider span {
@@ -2649,7 +2649,7 @@ main {
 .reserve-reveal .reserve__divider::before,
 .reserve-reveal .reserve__divider::after {
   transform: scaleX(0);
-  transition: transform 1.4s ease 1.1s;
+  transition: transform 1.4s ease 0.9s;
 }
 
 .reserve-reveal .reserve__divider::before {
@@ -2668,7 +2668,7 @@ main {
 /* ご予約の案内文 */
 .reserve-reveal .reserve__text {
   opacity: 0;
-  transition: opacity 1.4s ease 1.3s;
+  transition: opacity 1.4s ease 1.1s;
 }
 
 .reserve-reveal.is-show .reserve__text {
@@ -2687,12 +2687,12 @@ main {
 
 /* LINEボタン */
 .reserve-reveal .reserve__btn--line {
-  transition-delay: 1.7s;
+  transition-delay: 1.4s;
 }
 
 /* Instagramボタン */
 .reserve-reveal .reserve__btn--instagram {
-  transition-delay: 2.05s;
+  transition-delay: 1.75s;
 }
 
 .reserve-reveal.is-show .reserve__btn--line {
@@ -2708,7 +2708,7 @@ main {
 /* 補足文 */
 .reserve-reveal .reserve__note {
   opacity: 0;
-  transition: opacity 1.4s ease 2.4s;
+  transition: opacity 1.4s ease 2.1s;
 }
 
 .reserve-reveal.is-show .reserve__note {
