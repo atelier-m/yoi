@@ -230,7 +230,7 @@ body:has(.menu-cta) .footer::before {
 /* 装飾下の余白調整 */
 .menu-section--adult .menu-heading,
 .menu-section--children .menu-heading {
-  padding-top: 30px;
+  padding-top: 46px;
 }
 
 /* =========================
