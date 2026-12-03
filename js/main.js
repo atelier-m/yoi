@@ -324,6 +324,7 @@ const lightboxPrev = document.getElementById("lightboxPrev");
 const lightboxNext = document.getElementById("lightboxNext");
 
 let currentIndex = 0;
+let lastFocusedElement = null;
 
 const imageList = Array.from(lightboxImages).map((img) => ({
   src: img.src,
@@ -336,13 +337,20 @@ function updateLightboxImage() {
 }
 
 function openLightbox(index) {
+  lastFocusedElement = lightboxImages[index];
   currentIndex = index;
   updateLightboxImage();
   lightbox.classList.add("is-open");
+  lightboxClose.focus();
 }
 
 function closeLightbox() {
   lightbox.classList.remove("is-open");
+
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+    lastFocusedElement = null;
+  }
 }
 
 function showPrev() {
@@ -357,6 +365,13 @@ function showNext() {
 
 lightboxImages.forEach((img, index) => {
   img.addEventListener("click", () => openLightbox(index));
+
+  img.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openLightbox(index);
+    }
+  });
 });
 
 lightboxClose.addEventListener("click", closeLightbox);
@@ -367,9 +382,38 @@ lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
 
+// ライトボックスのキーボード操作
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+  if (!lightbox.classList.contains("is-open")) return;
+
+  if (e.key === "Escape") {
     closeLightbox();
+  }
+
+  if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    showPrev();
+  }
+
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    showNext();
+  }
+
+  // フォーカストラップ
+  if (e.key === "Tab") {
+    const focusableElements = [lightboxClose, lightboxPrev, lightboxNext];
+
+    const currentFocus = focusableElements.indexOf(document.activeElement);
+
+    const nextFocus = e.shiftKey
+      ? currentFocus <= 0
+        ? focusableElements.length - 1
+        : currentFocus - 1
+      : (currentFocus + 1) % focusableElements.length;
+
+    e.preventDefault();
+    focusableElements[nextFocus].focus();
   }
 });
 
