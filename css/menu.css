@@ -1165,11 +1165,6 @@ body:has(.menu-cta) .footer::before {
 
   .area-detail__map {
     max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .area-detail__details {
-    width: 100%;
   }
 
   .area-detail__heading {
@@ -1195,10 +1190,6 @@ body:has(.menu-cta) .footer::before {
     font-size: 13px;
   }
 
-  .area-detail__fee {
-    margin-top: 36px;
-  }
-
   .area-detail__price strong {
     font-size: 26px;
   }
@@ -1213,7 +1204,6 @@ body:has(.menu-cta) .footer::before {
   }
 
   .area-detail__notice p {
-    font-size: 13px;
     line-height: 1.9;
     letter-spacing: 0;
   }

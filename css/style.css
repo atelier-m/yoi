@@ -3157,7 +3157,6 @@ main {
   }
 
   .voice-card__text {
-    font-size: 14px;
     line-height: 1.95;
   }
 
@@ -3179,7 +3178,6 @@ main {
 
   .voice-slider__dot {
     width: 26px;
-    height: 3px;
   }
 
   .voice-slider__dot.is-active {
@@ -3199,11 +3197,6 @@ main {
   .faq__item {
     margin: 0;
     padding-bottom: 28px;
-  }
-
-  .faq__q,
-  .faq__a {
-    text-align: left;
   }
 
   /* footer */
