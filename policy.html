@@ -22,6 +22,58 @@
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/legal.css" />
+
+    <!-- JavaScript無効時の表示対応 -->
+    <noscript>
+      <style>
+        /* Header：JavaScript無効時 */
+        @media (max-width: 767px) {
+          .site-header {
+            position: relative;
+          }
+
+          .header__inner {
+            height: auto;
+            flex-direction: column;
+            padding-block: 18px;
+          }
+
+          .header__toggle {
+            display: none;
+          }
+
+          .header__nav {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: none;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px 0 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+          }
+
+          .header__nav a {
+            font-size: 13px;
+          }
+
+          .header__sns {
+            margin-top: 8px;
+            padding-top: 16px;
+          }
+
+          main,
+          .subpage-main {
+            padding-top: 0;
+          }
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
