@@ -125,17 +125,6 @@ body:has(.menu-cta) .footer::before {
   translate: 0 0;
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .menu-hero.menu-hero-reveal::before,
-  .menu-hero.menu-hero-reveal::after,
-  .menu-hero-reveal .section__text {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-}
-
 /* =========================
   03. 共通見出し
 ========================= */
@@ -388,22 +377,6 @@ body:has(.menu-cta) .footer::before {
 .menu-image-reveal.is-show img,
 .menu-layout--children .menu-image-reveal.is-show img {
   clip-path: inset(0 0 0 0);
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .menu-decoration-reveal,
-  .dressing-menu-reveal {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-
-  .menu-image-reveal img,
-  .menu-layout--children .menu-image-reveal img {
-    clip-path: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -960,29 +933,6 @@ body:has(.menu-cta) .footer::before {
   translate: 0 0;
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .area-detail.area-detail-reveal::before,
-  .area-detail.area-detail-reveal::after,
-  .area-detail__lead.area-detail-content-reveal,
-  .area-detail__map.area-detail-content-reveal img,
-  .area-detail-heading-reveal,
-  .area-detail-region-reveal,
-  .area-detail__fee.area-detail-content-reveal .area-detail__price,
-  .area-detail__fee.area-detail-content-reveal .area-detail__parking,
-  .area-detail__notice.area-detail-content-reveal {
-    opacity: 1;
-    translate: none;
-    filter: none;
-    transition: none;
-  }
-
-  .area-detail-heading-reveal::after {
-    transform: none;
-    transition: none;
-  }
-}
-
 /* アンカー移動時の固定ヘッダー対策 */
 #area {
   scroll-margin-top: 100px;
@@ -1106,23 +1056,6 @@ body:has(.menu-cta) .footer::before {
 .menu-contact-reveal.is-show .menu-cta__button {
   opacity: 1;
   translate: 0 0;
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .menu-contact-reveal .menu-cta__divider span,
-  .menu-contact-reveal .section__text,
-  .menu-contact-reveal .menu-cta__button {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-
-  .menu-contact-reveal .menu-cta__divider::before,
-  .menu-contact-reveal .menu-cta__divider::after {
-    transform: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -1362,5 +1295,83 @@ body:has(.menu-cta) .footer::before {
     box-shadow:
       0 20px 46px rgba(28, 47, 74, 0.08),
       inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* =========================
+   Accessibility
+   Reduced Motion
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  /* Menu Hero */
+  .menu-hero.menu-hero-reveal::before,
+  .menu-hero.menu-hero-reveal::after,
+  .menu-hero-reveal .section__text {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* Dressing Menu */
+  .menu-decoration-reveal,
+  .dressing-menu-reveal {
+    opacity: 1;
+    translate: none;
+  }
+
+  .menu-image-reveal img,
+  .menu-layout--children .menu-image-reveal img {
+    clip-path: none;
+  }
+
+  /* Additional Fee */
+  .usage-item.usage-reveal {
+    border-color: #c1b094;
+    background-color: rgba(255, 250, 245, 0.72);
+  }
+
+  .usage-reveal::before,
+  .usage-reveal .fee-corner,
+  .usage-reveal .usage-item__label,
+  .usage-reveal .usage-item__detail {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* Service Area */
+  .area-detail.area-detail-reveal::before,
+  .area-detail.area-detail-reveal::after,
+  .area-detail__lead.area-detail-content-reveal,
+  .area-detail__map.area-detail-content-reveal img,
+  .area-detail-heading-reveal,
+  .area-detail-region-reveal,
+  .area-detail__fee.area-detail-content-reveal .area-detail__price,
+  .area-detail__fee.area-detail-content-reveal .area-detail__parking,
+  .area-detail__notice.area-detail-content-reveal {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+
+  .area-detail-heading-reveal::after {
+    transform: none;
+  }
+
+  /* Menu Contact */
+  .menu-contact-reveal .menu-cta__divider span,
+  .menu-contact-reveal .section__text,
+  .menu-contact-reveal .menu-cta__button {
+    opacity: 1;
+    translate: none;
+  }
+
+  .menu-contact-reveal .menu-cta__divider::before,
+  .menu-contact-reveal .menu-cta__divider::after {
+    transform: none;
+  }
+
+  /* Hover */
+  .usage-item:hover,
+  .area-detail__notice:hover {
+    transform: none;
   }
 }

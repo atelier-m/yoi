@@ -162,17 +162,6 @@ img {
   transform: scaleX(1);
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .heading-reveal,
-  .section__label.heading-reveal::after,
-  .menu-heading__en.heading-reveal::after {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 .section__title {
   margin: 0 0 28px;
   font-family: var(--font-serif);
@@ -679,14 +668,6 @@ main {
   }
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .hero__title .hero__letter {
-    opacity: 1;
-    animation: none;
-  }
-}
-
 /* =========================
   Concept
 ========================= */
@@ -745,14 +726,6 @@ main {
 
 .concept-reveal.is-show .concept__img {
   clip-path: inset(0 0 0 0);
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .concept-reveal {
-    clip-path: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -894,17 +867,6 @@ main {
 
 .service-image-reveal.is-show::before {
   opacity: 1;
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .service-reveal,
-  .service-image-reveal,
-  .service-image-reveal::before {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -1082,17 +1044,6 @@ main {
 
 .menu-button-reveal.is-show {
   opacity: 1;
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .menu-reveal,
-  .menu-sakura-reveal::before,
-  .menu-sakura-reveal::after,
-  .menu-button-reveal {
-    opacity: 1;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -1294,18 +1245,6 @@ main {
   opacity: 1;
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .area-visual-reveal img,
-  .area-region-reveal,
-  .area-info-reveal {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* =========================
   Strength
 ========================= */
@@ -1452,17 +1391,6 @@ main {
   opacity: 1;
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .strength__item,
-  .strength__item .strength__number,
-  .strength__item .strength__en {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* =========================
   Profile
 ========================= */
@@ -1605,18 +1533,6 @@ main {
 .profile-text-reveal.is-show p {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .profile-image-reveal,
-  .profile-text-reveal .profile__kamon,
-  .profile-text-reveal h3,
-  .profile-text-reveal p {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -1793,25 +1709,6 @@ main {
 .style.style-decoration-reveal.is-show::before,
 .style.style-decoration-reveal.is-show::after {
   opacity: 0.4;
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .style__img.style-reveal {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-
-  .style.style-decoration-reveal::before,
-  .style.style-decoration-reveal::after {
-    transition: none;
-  }
-
-  .style.style-decoration-reveal.is-show::before,
-  .style.style-decoration-reveal.is-show::after {
-    transition: none;
-  }
 }
 
 /* ライトボックス */
@@ -2034,21 +1931,6 @@ main {
 /* 縦ラインを上から下へ伸ばす */
 .flow-reveal.is-show .flow__item:not(:last-child)::after {
   transform: scaleY(1);
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .flow-reveal .flow__num,
-  .flow-reveal .flow__content {
-    opacity: 1;
-    scale: 1;
-    transition: none;
-  }
-
-  .flow-reveal .flow__item:not(:last-child)::after {
-    transform: scaleY(1);
-    transition: none;
-  }
 }
 
 /* =========================
@@ -2321,23 +2203,6 @@ main {
   translate: 0 0;
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .voice-head-reveal .voice__divider span,
-  .voice-head-reveal .voice__lead,
-  .voice-slider-reveal {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-
-  .voice-head-reveal .voice__divider::before,
-  .voice-head-reveal .voice__divider::after {
-    transform: none;
-    transition: none;
-  }
-}
-
 /* PC：お客様の声はHTMLのbr位置で改行 */
 @media screen and (min-width: 769px) {
   .voice-card__text {
@@ -2531,24 +2396,6 @@ main {
   filter: blur(0);
 }
 
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .faq-reveal .faq__q,
-  .faq-reveal .faq__a,
-  .faq-note-reveal,
-  .faq-image-reveal img {
-    opacity: 1;
-    translate: none;
-    filter: none;
-    transition: none;
-  }
-
-  .faq__item.faq-reveal::after {
-    transform: none;
-    transition: none;
-  }
-}
-
 .sp-only {
   display: none;
 }
@@ -2739,28 +2586,6 @@ main {
 
 .reserve-reveal.is-show .reserve__note {
   opacity: 1;
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .reserve-reveal .reserve__divider span,
-  .reserve-reveal .reserve__text,
-  .reserve-reveal .reserve__btn,
-  .reserve-reveal .reserve__note {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-
-  .reserve-reveal .reserve__btn--instagram {
-    opacity: 0.7;
-  }
-
-  .reserve-reveal .reserve__divider::before,
-  .reserve-reveal .reserve__divider::after {
-    transform: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -3824,6 +3649,202 @@ main {
 
   .sp-only {
     display: inline;
+  }
+
+  /* =========================
+   Accessibility
+   Reduced Motion
+========================= */
+  @media (prefers-reduced-motion: reduce) {
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* Common Transition */
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+
+    /* Header */
+    .header__cta:hover {
+      transform: none;
+    }
+
+    /* Button */
+    .btn:hover {
+      transform: none;
+    }
+
+    /* Common Heading */
+    .heading-reveal,
+    .section__label.heading-reveal::after,
+    .menu-heading__en.heading-reveal::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Hero */
+    .hero__title .hero__letter {
+      opacity: 1;
+      animation: none;
+    }
+
+    /* Concept */
+    .concept-reveal .concept__img {
+      clip-path: none;
+    }
+
+    /* Service */
+    .service-reveal,
+    .service-image-reveal,
+    .service-image-reveal::before {
+      opacity: 1;
+      translate: none;
+    }
+
+    /* Menu */
+    .menu-reveal,
+    .menu-sakura-reveal::before,
+    .menu-sakura-reveal::after,
+    .menu-button-reveal {
+      opacity: 1;
+    }
+
+    /* Area */
+    .area-visual-reveal img,
+    .area-region-reveal,
+    .area-info-reveal {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+
+    .area__detail-link:hover::after {
+      transform: none;
+    }
+
+    /* Strength */
+    .strength__item,
+    .strength__item .strength__number,
+    .strength__item .strength__en {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Profile */
+    .profile-image-reveal,
+    .profile-text-reveal .profile__kamon,
+    .profile-text-reveal h3,
+    .profile-text-reveal p {
+      opacity: 1;
+      transform: none;
+    }
+
+    .profile__img:hover img {
+      transform: none;
+    }
+
+    /* Style */
+    .style__img.style-reveal {
+      opacity: 1;
+      translate: none;
+    }
+
+    .style.style-decoration-reveal::before,
+    .style.style-decoration-reveal::after,
+    .style.style-decoration-reveal.is-show::before,
+    .style.style-decoration-reveal.is-show::after {
+      opacity: 0.4;
+    }
+
+    /* Flow */
+    .flow-reveal .flow__num,
+    .flow-reveal .flow__content {
+      opacity: 1;
+      scale: 1;
+    }
+
+    .flow-reveal .flow__item:not(:last-child)::after {
+      transform: scaleY(1);
+    }
+
+    /* Voice */
+    .voice-head-reveal .voice__divider span,
+    .voice-head-reveal .voice__lead,
+    .voice-slider-reveal {
+      opacity: 1;
+      translate: none;
+    }
+
+    .voice-head-reveal .voice__divider::before,
+    .voice-head-reveal .voice__divider::after {
+      transform: none;
+    }
+
+    /* FAQ */
+    .faq-reveal .faq__q,
+    .faq-reveal .faq__a,
+    .faq-note-reveal,
+    .faq-image-reveal img {
+      opacity: 1;
+      translate: none;
+      filter: none;
+    }
+
+    .faq__item.faq-reveal::after {
+      transform: none;
+    }
+
+    /* Reserve */
+    .reserve-reveal .reserve__divider span,
+    .reserve-reveal .reserve__text,
+    .reserve-reveal .reserve__btn,
+    .reserve-reveal .reserve__note {
+      opacity: 1;
+      translate: none;
+    }
+
+    .reserve-reveal .reserve__btn--instagram {
+      opacity: 0.7;
+    }
+
+    .reserve-reveal .reserve__divider::before,
+    .reserve-reveal .reserve__divider::after {
+      transform: none;
+    }
+
+    /* Footer */
+    .footer__nav a:hover {
+      transform: none;
+    }
+
+    /* Fixed LINE */
+    .fixed-line:hover {
+      transform: none;
+    }
+
+    /* PC / Tablet */
+    @media (min-width: 768px) {
+      .style__img:hover,
+      .style__img--main:hover,
+      .style__img--right:hover,
+      .style__img--left:hover {
+        transform: none;
+      }
+    }
+
+    /* Smartphone */
+    @media (max-width: 767px) {
+      .style.style-decoration-reveal::before,
+      .style.style-decoration-reveal::after,
+      .style.style-decoration-reveal.is-show::before,
+      .style.style-decoration-reveal.is-show::after {
+        opacity: 0.3;
+      }
+    }
   }
 
   /* =========================
