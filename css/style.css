@@ -872,9 +872,10 @@ main {
 /* =========================
   Menu
 ========================= */
-
 .menu {
   text-align: center;
+  position: relative;
+  isolation: isolate;
 }
 
 .menu__lead {
@@ -961,12 +962,6 @@ main {
 /* =========================
   Menu - Sakura Decoration
 ========================= */
-
-.menu {
-  position: relative;
-  isolation: isolate;
-}
-
 .menu > .container {
   position: relative;
   z-index: 1;
@@ -2835,10 +2830,6 @@ main {
 
   .header__inner {
     width: min(100% - 80px, 768px);
-    height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
   }
 
   .header__nav {
@@ -2927,7 +2918,6 @@ main {
   .hero__image {
     min-height: 52svh;
     background-position: center;
-    position: relative;
   }
 
   .hero__content {
@@ -2937,32 +2927,7 @@ main {
   }
 
   .hero__title {
-    position: absolute;
-    top: 53%;
     left: 30%;
-    z-index: 2;
-
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    gap: 18px;
-
-    margin: 0;
-
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 1.3;
-    letter-spacing: 0.08em;
-    color: var(--navy);
-
-    transform: translateY(-50%);
-  }
-
-  .hero__title > span {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    white-space: nowrap;
   }
 
   /* concept */
@@ -2999,10 +2964,7 @@ main {
 
   /* 写真 */
   .concept__img {
-    display: block;
-    width: 100%;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
   }
 
   /* 右側の文章エリア */
@@ -3047,11 +3009,6 @@ main {
   /* リード文 */
   .concept__lead {
     font-size: clamp(17px, 2vw, 20px);
-  }
-
-  /* 説明文 */
-  .concept__text {
-    font-size: 14px;
   }
 
   /* service */
@@ -3341,11 +3298,9 @@ main {
   .concept__lead {
     font-size: 17px;
     letter-spacing: 0.04em;
-    line-height: 1.9;
   }
 
   .concept__text {
-    font-size: 14px;
     letter-spacing: 0.03em;
     line-height: 2;
   }
@@ -3369,24 +3324,12 @@ main {
     margin: 40px auto 0;
   }
 
-  .concept__img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
   .concept__heading .section__label,
   .concept__heading .section__title {
     text-align: center;
   }
 
   /* service */
-  .service {
-    padding-bottom: 60px;
-  }
-
-  /* Service */
   .service {
     padding-bottom: 60px;
   }
@@ -3430,10 +3373,6 @@ main {
     font-size: 16px;
     line-height: 1.8;
     letter-spacing: 0.03em;
-  }
-
-  .service__detail {
-    font-size: 12px;
   }
 
   /* menu */
@@ -3613,20 +3552,11 @@ main {
     font-size: 22px;
     letter-spacing: 0.02em;
   }
-
-  /* Voice 境界の装飾 */
-  .voice__decoration img {
-    width: 150%;
-    max-width: none;
-    height: auto;
-    margin-left: -25%;
-  }
-
-  /* FAQ 境界の装飾 */
+  /* Voice・FAQ 境界の装飾 */
+  .voice__decoration img,
   .faq__decoration img {
     width: 150%;
     max-width: none;
-    height: auto;
     margin-left: -25%;
   }
 

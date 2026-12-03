@@ -7,9 +7,6 @@
 /* MENUページのヘッダー下余白を調整 */
 .subpage-main {
   padding-top: 72px;
-}
-
-.subpage-main {
   background: var(--bg-main);
 }
 
@@ -189,7 +186,9 @@ body:has(.menu-cta) .footer::before {
   z-index: 2;
 }
 
-.adult__decoration img {
+/* 大人・お子さまの着付け 装飾画像共通 */
+.adult__decoration img,
+.children__decoration img {
   display: block;
   width: 100%;
   height: auto;
@@ -208,12 +207,6 @@ body:has(.menu-cta) .footer::before {
   width: 100%;
   overflow: hidden;
   pointer-events: none;
-}
-
-.children__decoration img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* 装飾下の余白調整 */
@@ -546,24 +539,6 @@ body:has(.menu-cta) .footer::before {
 .usage-reveal.is-show .usage-item__detail {
   opacity: 1;
   translate: 0 0;
-}
-
-/* アニメーションを控える設定への対応 */
-@media (prefers-reduced-motion: reduce) {
-  .usage-item.usage-reveal {
-    border-color: #c1b094;
-    background-color: rgba(255, 250, 245, 0.72);
-    transition: none;
-  }
-
-  .usage-reveal::before,
-  .usage-reveal .fee-corner,
-  .usage-reveal .usage-item__label,
-  .usage-reveal .usage-item__detail {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
 }
 
 /* =========================
@@ -1084,10 +1059,6 @@ body:has(.menu-cta) .footer::before {
     font-size: 17px;
   }
 
-  .menu-item__note {
-    font-size: 12px;
-  }
-
   .menu-item__menu {
     font-size: 19px;
   }
@@ -1122,15 +1093,8 @@ body:has(.menu-cta) .footer::before {
     bottom: -50px;
   }
 
-  /* 大人の着付け 上部の装飾 */
-  .adult__decoration img {
-    width: 250%;
-    max-width: none;
-    height: auto;
-    margin-left: -75%;
-  }
-
-  /* 七五三・お子さま 上部の装飾 */
+  /* 大人・お子さまの着付け 上部の装飾 */
+  .adult__decoration img,
   .children__decoration img {
     width: 250%;
     max-width: none;
@@ -1252,14 +1216,6 @@ body:has(.menu-cta) .footer::before {
     font-size: 13px;
     line-height: 1.9;
     letter-spacing: 0;
-  }
-
-  /* ナビ表示中は固定LINEを非表示 */
-  body:has(#headernav.is-open) .fixed-line {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(12px);
   }
 }
 
