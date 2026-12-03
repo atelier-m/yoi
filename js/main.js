@@ -2,23 +2,37 @@
 const toggle = document.getElementById("menuToggle");
 const menu = document.getElementById("headernav");
 
+// メニューの開閉状態を更新
+function setMenuState(isOpen) {
+  toggle.classList.toggle("active", isOpen);
+  menu.classList.toggle("is-open", isOpen);
+
+  toggle.setAttribute("aria-expanded", String(isOpen));
+  toggle.setAttribute(
+    "aria-label",
+    isOpen ? "メニューを閉じる" : "メニューを開く",
+  );
+}
+
+// 初期状態
+setMenuState(false);
+
+// ハンバーガーボタンで開閉
 toggle.addEventListener("click", () => {
-  toggle.classList.toggle("active");
-  menu.classList.toggle("is-open");
+  setMenuState(!menu.classList.contains("is-open"));
 });
 
+// リンク選択時に閉じる
 menu.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    toggle.classList.remove("active");
-    menu.classList.remove("is-open");
+    setMenuState(false);
   });
 });
 
 // Escキーでハンバーガーメニューを閉じる
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("is-open")) {
-    toggle.classList.remove("active");
-    menu.classList.remove("is-open");
+    setMenuState(false);
     toggle.focus();
   }
 });
