@@ -354,7 +354,10 @@ function openLightbox(index) {
   lastFocusedElement = lightboxImages[index];
   currentIndex = index;
   updateLightboxImage();
+
   lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+
   lightboxClose.focus();
 }
 
@@ -365,6 +368,8 @@ function closeLightbox() {
     lastFocusedElement.focus();
     lastFocusedElement = null;
   }
+
+  lightbox.setAttribute("aria-hidden", "true");
 }
 
 function showPrev() {
