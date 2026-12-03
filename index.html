@@ -485,6 +485,7 @@
               alt="薄紫の着物の衿元を整える着付けの様子"
               tabindex="0"
               role="button"
+              aria-haspopup="dialog"
             />
             <img
               src="images/style02.jpg"
@@ -493,6 +494,7 @@
               alt="薄紫の着物と白い帯を合わせた着付けの正面姿"
               tabindex="0"
               role="button"
+              aria-haspopup="dialog"
             />
             <img
               src="images/style03.jpg"
@@ -501,6 +503,7 @@
               alt="帯結びと衿元の仕上がりが分かる着物の後ろ姿"
               tabindex="0"
               role="button"
+              aria-haspopup="dialog"
             />
           </div>
 
@@ -665,7 +668,11 @@
               </div>
             </div>
 
-            <div class="voice-slider__dots" aria-label="お客様の声を切り替える">
+            <div
+              class="voice-slider__dots"
+              role="group"
+              aria-label="お客様の声を切り替える"
+            >
               <button
                 class="voice-slider__dot is-active"
                 type="button"
