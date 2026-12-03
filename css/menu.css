@@ -1141,7 +1141,7 @@ body:has(.menu-cta) .footer::before {
   /* 装飾下の余白調整 */
   .menu-section--adult .menu-heading,
   .menu-section--children .menu-heading {
-    padding-top: 10px;
+    padding-top: clamp(10px, calc(10vw - 26px), 50px);
   }
 
   .menu-layout,
