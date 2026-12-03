@@ -517,7 +517,7 @@ main {
 /* 画像 */
 .hero__image {
   position: relative;
-  min-height: 58svh;
+  min-height: max(58svh, 360px);
 
   background: url("../images/yoi_hero.jpg") 70% center / cover no-repeat;
 }
@@ -3660,6 +3660,34 @@ main {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(12px);
+  }
+}
+
+/* =========================
+  Accessibility
+  画面の高さが狭い場合のナビゲーション
+========================= */
+
+@media (max-width: 767px) {
+  .header__nav {
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .header__nav > * {
+    flex-shrink: 0;
+  }
+}
+
+/* =========================
+  Accessibility
+  画面の高さが狭い場合の固定LINE
+========================= */
+
+@media (max-height: 400px) {
+  .fixed-line {
+    display: none;
   }
 }
 
