@@ -336,105 +336,113 @@ const lightboxImg = document.getElementById("lightboxImg");
 const lightboxClose = document.getElementById("lightboxClose");
 const lightboxPrev = document.getElementById("lightboxPrev");
 const lightboxNext = document.getElementById("lightboxNext");
+if (
+  lightboxImages.length &&
+  lightbox &&
+  lightboxImg &&
+  lightboxClose &&
+  lightboxPrev &&
+  lightboxNext
+) {
+  let currentIndex = 0;
+  let lastFocusedElement = null;
 
-let currentIndex = 0;
-let lastFocusedElement = null;
+  const imageList = Array.from(lightboxImages).map((img) => ({
+    src: img.src,
+    alt: img.alt,
+  }));
 
-const imageList = Array.from(lightboxImages).map((img) => ({
-  src: img.src,
-  alt: img.alt,
-}));
-
-function updateLightboxImage() {
-  lightboxImg.src = imageList[currentIndex].src;
-  lightboxImg.alt = imageList[currentIndex].alt;
-}
-
-function openLightbox(index) {
-  lastFocusedElement = lightboxImages[index];
-  currentIndex = index;
-  updateLightboxImage();
-
-  lightbox.classList.add("is-open");
-  lightbox.setAttribute("aria-hidden", "false");
-
-  lightboxClose.focus();
-}
-
-function closeLightbox() {
-  lightbox.classList.remove("is-open");
-
-  if (lastFocusedElement) {
-    lastFocusedElement.focus();
-    lastFocusedElement = null;
+  function updateLightboxImage() {
+    lightboxImg.src = imageList[currentIndex].src;
+    lightboxImg.alt = imageList[currentIndex].alt;
   }
 
-  lightbox.setAttribute("aria-hidden", "true");
-}
+  function openLightbox(index) {
+    lastFocusedElement = lightboxImages[index];
+    currentIndex = index;
+    updateLightboxImage();
 
-function showPrev() {
-  currentIndex = (currentIndex - 1 + imageList.length) % imageList.length;
-  updateLightboxImage();
-}
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
 
-function showNext() {
-  currentIndex = (currentIndex + 1) % imageList.length;
-  updateLightboxImage();
-}
+    lightboxClose.focus();
+  }
 
-lightboxImages.forEach((img, index) => {
-  img.addEventListener("click", () => openLightbox(index));
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
 
-  img.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
+    if (lastFocusedElement) {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
+
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  function showPrev() {
+    currentIndex = (currentIndex - 1 + imageList.length) % imageList.length;
+    updateLightboxImage();
+  }
+
+  function showNext() {
+    currentIndex = (currentIndex + 1) % imageList.length;
+    updateLightboxImage();
+  }
+
+  lightboxImages.forEach((img, index) => {
+    img.addEventListener("click", () => openLightbox(index));
+
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(index);
+      }
+    });
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightboxPrev.addEventListener("click", showPrev);
+  lightboxNext.addEventListener("click", showNext);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  // ライトボックスのキーボード操作
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("is-open")) return;
+
+    if (e.key === "Escape") {
+      closeLightbox();
+    }
+
+    if (e.key === "ArrowLeft") {
       e.preventDefault();
-      openLightbox(index);
+      showPrev();
+    }
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      showNext();
+    }
+
+    // フォーカストラップ
+    if (e.key === "Tab") {
+      const focusableElements = [lightboxClose, lightboxPrev, lightboxNext];
+
+      const currentFocus = focusableElements.indexOf(document.activeElement);
+
+      const nextFocus = e.shiftKey
+        ? currentFocus <= 0
+          ? focusableElements.length - 1
+          : currentFocus - 1
+        : (currentFocus + 1) % focusableElements.length;
+
+      e.preventDefault();
+      focusableElements[nextFocus].focus();
     }
   });
-});
-
-lightboxClose.addEventListener("click", closeLightbox);
-lightboxPrev.addEventListener("click", showPrev);
-lightboxNext.addEventListener("click", showNext);
-
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-// ライトボックスのキーボード操作
-document.addEventListener("keydown", (e) => {
-  if (!lightbox.classList.contains("is-open")) return;
-
-  if (e.key === "Escape") {
-    closeLightbox();
-  }
-
-  if (e.key === "ArrowLeft") {
-    e.preventDefault();
-    showPrev();
-  }
-
-  if (e.key === "ArrowRight") {
-    e.preventDefault();
-    showNext();
-  }
-
-  // フォーカストラップ
-  if (e.key === "Tab") {
-    const focusableElements = [lightboxClose, lightboxPrev, lightboxNext];
-
-    const currentFocus = focusableElements.indexOf(document.activeElement);
-
-    const nextFocus = e.shiftKey
-      ? currentFocus <= 0
-        ? focusableElements.length - 1
-        : currentFocus - 1
-      : (currentFocus + 1) % focusableElements.length;
-
-    e.preventDefault();
-    focusableElements[nextFocus].focus();
-  }
-});
+}
 
 //Voice Slider
 const voiceTrack = document.querySelector(".voice-slider__track");
@@ -526,26 +534,6 @@ if (reserveSection && fixedLineButton) {
   window.addEventListener("scroll", updateFixedLine, {
     passive: true,
   });
-
-  // ヒーロータイトルの一文字ずつ表示
-  document
-    .querySelectorAll(".hero__title > span")
-    .forEach((line, lineIndex) => {
-      const characters = Array.from(line.textContent);
-      const offset = lineIndex === 0 ? 0 : 5;
-
-      line.textContent = "";
-
-      characters.forEach((character, index) => {
-        const letter = document.createElement("span");
-
-        letter.className = "hero__letter";
-        letter.textContent = character;
-        letter.style.animationDelay = `${(offset + index) * 0.17}s`;
-
-        line.appendChild(letter);
-      });
-    });
 
   // ページ読み込み時にも判定
   updateFixedLine();
