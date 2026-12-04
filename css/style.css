@@ -182,14 +182,6 @@ img {
   text-align: center;
 }
 
-.note {
-  margin-top: 24px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--silver-deep);
-  text-align: center;
-}
-
 /* =========================
   Button
 ========================= */
@@ -227,37 +219,6 @@ img {
   background: #172a40; /* 少し濃く */
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-/* =========================
-  白ボタン（CTAで使う）
-========================= */
-
-.btn--light {
-  background: var(--white);
-  color: var(--navy);
-}
-
-.btn--light:hover {
-  background: #f4f4f4;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-/* =========================
-  枠ボタン
-========================= */
-
-.btn--ghost {
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: var(--white);
-  background: transparent;
-}
-
-.btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.7);
-  transform: translateY(-2px);
 }
 
 /* =========================
@@ -2434,14 +2395,6 @@ main {
   line-height: 1;
 }
 
-.reserve__label {
-  margin: 0 0 28px;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  letter-spacing: 0.18em;
-  color: #c5a66b;
-}
-
 .reserve__title {
   margin: 0;
   font-family: var(--font-serif);
@@ -2903,11 +2856,6 @@ main {
 
   .header__sns {
     display: none;
-  }
-
-  /* main */
-  .main {
-    padding-top: 72px;
   }
 
   .subpage-main {

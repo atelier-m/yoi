@@ -25,11 +25,6 @@
   background: var(--navy);
 }
 
-/* フッター上部のグラデーションを解除 */
-body:has(.menu-cta) .footer::before {
-  display: none;
-}
-
 /* =========================
   02. Menu Hero
 ========================= */
@@ -1059,17 +1054,9 @@ body:has(.menu-cta) .footer::before {
     font-size: 17px;
   }
 
-  .menu-item__menu {
-    font-size: 19px;
-  }
-
   .area-detail__notice {
     max-width: 720px;
     padding: 26px 30px;
-  }
-
-  .area__regions {
-    margin-top: 60px;
   }
 }
 
