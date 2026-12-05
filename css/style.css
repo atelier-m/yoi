@@ -1968,7 +1968,7 @@ main {
 
 .voice-card {
   position: relative;
-  flex: 0 0 360px;
+  flex: 0 0 min(360px, calc(100vw - 40px));
   min-height: 290px;
 
   display: flex;

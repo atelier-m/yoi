@@ -446,29 +446,48 @@ if (
 
 //Voice Slider
 const voiceTrack = document.querySelector(".voice-slider__track");
-const voiceCards = document.querySelectorAll(".voice-card");
+const voiceCards = Array.from(document.querySelectorAll(".voice-card"));
 const voiceDots = document.querySelectorAll(".voice-slider__dot");
 
 if (voiceTrack && voiceCards.length && voiceDots.length) {
+  const cardCount = voiceCards.length;
   let currentIndex = 0;
+  let currentPosition = cardCount;
 
-  const updateVoiceSlider = () => {
-    const activeCard = voiceCards[currentIndex];
+  // 循環表示用のカードを複製
+  const createClone = (card) => {
+    const clone = card.cloneNode(true);
+
+    clone.classList.remove("is-active");
+    clone.setAttribute("aria-hidden", "true");
+    clone.setAttribute("inert", "");
+
+    return clone;
+  };
+
+  const beforeCards = voiceCards.map(createClone);
+  const afterCards = voiceCards.map(createClone);
+
+  voiceTrack.prepend(...beforeCards);
+  voiceTrack.append(...afterCards);
+
+  const allCards = [...beforeCards, ...voiceCards, ...afterCards];
+
+  // カードを中央に配置
+  const updateVoiceSlider = (animate = true) => {
+    const activeCard = allCards[currentPosition];
     const viewport = voiceTrack.parentElement;
 
-    if (!activeCard || !viewport) {
-      return;
-    }
+    if (!activeCard || !viewport) return;
 
     const viewportCenter = viewport.clientWidth / 2;
     const cardCenter = activeCard.offsetLeft + activeCard.offsetWidth / 2;
 
-    const translateX = viewportCenter - cardCenter;
+    voiceTrack.style.transition = animate ? "" : "none";
+    voiceTrack.style.transform = `translateX(${viewportCenter - cardCenter}px)`;
 
-    voiceTrack.style.transform = `translateX(${translateX}px)`;
-
-    voiceCards.forEach((card, index) => {
-      card.classList.toggle("is-active", index === currentIndex);
+    allCards.forEach((card, index) => {
+      card.classList.toggle("is-active", index === currentPosition);
     });
 
     voiceDots.forEach((dot, index) => {
@@ -482,18 +501,57 @@ if (voiceTrack && voiceCards.length && voiceDots.length) {
         dot.removeAttribute("aria-current");
       }
     });
+
+    if (!animate) {
+      void voiceTrack.offsetWidth;
+      voiceTrack.style.transition = "";
+    }
   };
 
+  // 複製位置から本来の位置へ戻す
+  const resetVoicePosition = () => {
+    currentPosition = cardCount + currentIndex;
+    updateVoiceSlider(false);
+  };
+
+  // ドットボタンによる切り替え
   voiceDots.forEach((dot, index) => {
     dot.addEventListener("click", () => {
+      if (index === currentIndex) return;
+
+      resetVoicePosition();
+
+      let distance = index - currentIndex;
+
+      if (distance > cardCount / 2) {
+        distance -= cardCount;
+      } else if (distance < -cardCount / 2) {
+        distance += cardCount;
+      }
+
       currentIndex = index;
+      currentPosition += distance;
+
       updateVoiceSlider();
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        resetVoicePosition();
+      }
     });
   });
 
-  window.addEventListener("resize", updateVoiceSlider);
+  // アニメーション終了後に循環位置を調整
+  voiceTrack.addEventListener("transitionend", (event) => {
+    if (event.target === voiceTrack && event.propertyName === "transform") {
+      resetVoicePosition();
+    }
+  });
 
-  updateVoiceSlider();
+  // 画面幅変更時の再調整
+  window.addEventListener("resize", resetVoicePosition);
+
+  // 初期表示
+  updateVoiceSlider(false);
 }
 
 /* =========================
