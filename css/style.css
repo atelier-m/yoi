@@ -329,16 +329,16 @@ img {
   top: 20px;
 }
 
-.header__toggle.active span:nth-child(1) {
+.header__toggle.is-open span:nth-child(1) {
   top: 11px;
   transform: rotate(45deg);
 }
 
-.header__toggle.active span:nth-child(2) {
+.header__toggle.is-open span:nth-child(2) {
   opacity: 0;
 }
 
-.header__toggle.active span:nth-child(3) {
+.header__toggle.is-open span:nth-child(3) {
   top: 11px;
   transform: rotate(-45deg);
 }
@@ -3526,7 +3526,7 @@ main {
   ナビ表示中は固定LINEを非表示
 ========================= */
 
-  body:has(#headernav.is-open) .fixed-line {
+  body:has(#header-nav.is-open) .fixed-line {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

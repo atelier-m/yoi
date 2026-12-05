@@ -1,10 +1,10 @@
 // ハンバーガーメニュー
-const toggle = document.getElementById("menuToggle");
-const menu = document.getElementById("headernav");
+const toggle = document.getElementById("menu-toggle");
+const menu = document.getElementById("header-nav");
 
 // メニューの開閉状態を更新
 function setMenuState(isOpen) {
-  toggle.classList.toggle("active", isOpen);
+  toggle.classList.toggle("is-open", isOpen);
   menu.classList.toggle("is-open", isOpen);
 
   toggle.setAttribute("aria-expanded", String(isOpen));
@@ -332,10 +332,10 @@ if (menuContact) {
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxClose = document.getElementById("lightboxClose");
-const lightboxPrev = document.getElementById("lightboxPrev");
-const lightboxNext = document.getElementById("lightboxNext");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxClose = document.getElementById("lightbox-close");
+const lightboxPrev = document.getElementById("lightbox-prev");
+const lightboxNext = document.getElementById("lightbox-next");
 if (
   lightboxImages.length &&
   lightbox &&
