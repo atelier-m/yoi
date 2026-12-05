@@ -63,14 +63,14 @@
 .menu-hero::before {
   top: 10px;
   left: 20px;
-  background-image: url("../images/sakura-outline_1.png");
+  background-image: url("../images/sakura-outline_1.webp");
 }
 
 /* 右下 */
 .menu-hero::after {
   right: 20px;
   bottom: 10px;
-  background-image: url("../images/sakura-outline_2.png");
+  background-image: url("../images/sakura-outline_2.webp");
 }
 
 /* =========================
@@ -572,14 +572,14 @@
 .area-detail::before {
   top: 20px;
   left: 0;
-  background-image: url("../images/area_top_left.png");
+  background-image: url("../images/area_top_left.webp");
 }
 
 /* 右下 */
 .area-detail::after {
   right: -20px;
   bottom: 0;
-  background-image: url("../images/area_bottom_right.png");
+  background-image: url("../images/area_bottom_right.webp");
 }
 
 /* 導入文 */
