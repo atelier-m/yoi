@@ -46,6 +46,15 @@
   margin-inline: auto;
 }
 
+/* 料金の税込表記 */
+.menu-tax-note {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-soft);
+  text-align: center;
+}
+
 /* 桜の装飾 */
 .menu-hero::before,
 .menu-hero::after {
