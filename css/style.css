@@ -1704,10 +1704,10 @@ main {
   overflow: hidden;
 }
 
-/* Voice 境界の装飾 */
+/* Voice 上部の装飾 */
 .voice__decoration {
   position: absolute;
-  top: 0;
+  top: -25px;
   left: 0;
   width: 100%;
   overflow: hidden;
@@ -1775,7 +1775,7 @@ main {
 
 .voice-card {
   position: relative;
-  flex: 0 0 min(360px, calc(100vw - 40px));
+  flex: 0 0 min(480px, calc(100vw - 40px));
   min-height: 290px;
 
   display: flex;
@@ -1795,7 +1795,7 @@ main {
     0 18px 45px rgba(28, 47, 74, 0.045),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
-  opacity: 0.65;
+  opacity: 0.85;
   transform: scale(0.82);
 
   transition:
@@ -1807,15 +1807,15 @@ main {
 }
 
 .voice-card.is-active {
-  background: var(--bg-soft);
-  border-color: rgba(155, 165, 180, 0.28);
+  background: var(--surface);
+  border-color: rgba(180, 151, 101, 0.65);
 
   opacity: 1;
   transform: scale(1);
 
   box-shadow:
-    0 26px 65px rgba(28, 47, 74, 0.085),
-    0 6px 20px rgba(28, 47, 74, 0.035),
+    0 12px 28px rgba(120, 95, 65, 0.1),
+    0 3px 8px rgba(120, 95, 65, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
@@ -1827,11 +1827,11 @@ main {
   font-family: var(--font-serif);
   font-size: 46px;
   line-height: 1;
-  color: rgba(28, 47, 74, 0.1);
+  color: rgba(180, 151, 101, 0.65);
 }
 
 .voice-card.is-active .voice-card__quote {
-  color: rgba(110, 125, 150, 0.28);
+  color: #b49765;
 }
 
 .voice-card__text {
@@ -1849,7 +1849,7 @@ main {
   height: 1px;
   margin-top: 30px;
 
-  background: rgba(28, 47, 74, 0.18);
+  background: rgba(180, 151, 101, 0.6);
 }
 
 .voice-card__customer {
@@ -1877,7 +1877,7 @@ main {
   border: none;
   border-radius: 999px;
 
-  background: rgba(28, 47, 74, 0.55);
+  background: rgba(180, 151, 101, 0.45);
 
   cursor: pointer;
   transition:
@@ -1898,12 +1898,12 @@ main {
 }
 
 .voice-slider__dot:hover {
-  background: rgba(28, 47, 74, 0.7);
+  background: rgba(180, 151, 101, 0.8);
 }
 
 .voice-slider__dot.is-active {
   width: 52px;
-  background: var(--navy);
+  background: #b49765;
 }
 
 /* =========================
@@ -1983,22 +1983,6 @@ main {
 .faq {
   position: relative;
   text-align: center;
-}
-
-/* FAQ 上部の装飾 */
-.faq__decoration {
-  position: absolute;
-  top: -25px;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.faq__decoration img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .faq__list {
@@ -3353,9 +3337,8 @@ main {
     font-size: 22px;
     letter-spacing: 0.02em;
   }
-  /* Voice・FAQ 境界の装飾 */
-  .voice__decoration img,
-  .faq__decoration img {
+  /* Voice境界の装飾 */
+  .voice__decoration img {
     width: 150%;
     max-width: none;
     margin-left: -25%;
