@@ -320,9 +320,34 @@
             <div class="area-detail__map">
               <img
                 src="images/area-map.svg"
-                alt="京都市の出張対応エリア地図。右京区は一部対応、中京区・北区・上京区は対応エリア"
+                alt="京都市の出張対応エリア地図。中京区・上京区は対応地域、右京区・北区は一部対応地域です。"
                 loading="lazy"
               />
+
+              <!-- 地図の凡例 -->
+              <ul class="area-map__legend">
+                <li>
+                  <span
+                    class="area-map__swatch area-map__swatch--full"
+                    aria-hidden="true"
+                  ></span>
+                  対応地域
+                </li>
+                <li>
+                  <span
+                    class="area-map__swatch area-map__swatch--partial"
+                    aria-hidden="true"
+                  ></span>
+                  一部対応地域
+                </li>
+                <li>
+                  <span
+                    class="area-map__swatch area-map__swatch--outside"
+                    aria-hidden="true"
+                  ></span>
+                  対応エリア外
+                </li>
+              </ul>
             </div>
 
             <!-- 対応エリア・出張費 -->

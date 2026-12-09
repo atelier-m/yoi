@@ -631,6 +631,60 @@
   height: auto;
 }
 
+/* 地図の凡例 */
+.area-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 16px;
+
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area-map__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+/* 凡例の色見本 */
+.area-map__swatch {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #95a5b5;
+  border-radius: 2px;
+}
+
+/* 対応地域 */
+.area-map__swatch--full {
+  background: #607b98;
+}
+
+/* 一部対応地域 */
+.area-map__swatch--partial {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff 0px,
+    #ffffff 3px,
+    #8095aa 3px,
+    #8095aa 4px
+  );
+}
+
+/* 対応エリア外 */
+.area-map__swatch--outside {
+  background: #eeebe5;
+}
+
 /* 右側の案内 */
 .area-detail__details {
   min-width: 0;
@@ -693,11 +747,15 @@
   color: var(--navy);
 }
 
-/* 右京区の補足 */
+/* 対応エリアの補足 */
 .area-detail__exception {
+  display: block;
+  margin-top: 4px;
+
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 400;
+  line-height: 1.7;
   letter-spacing: 0.02em;
   color: var(--text-soft);
 }
