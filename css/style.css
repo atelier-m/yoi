@@ -981,18 +981,21 @@ main {
 }
 
 .strength__list {
-  max-width: 900px;
-  margin: 32px auto 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  max-width: 1200px;
+  margin: 48px auto 0;
 }
 
+/* 各項目 */
 .strength__item {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 110px;
+  grid-template-columns: 120px minmax(0, 1fr);
   column-gap: 24px;
-  align-items: center;
+  align-items: stretch;
 
-  padding: 30px 12px;
+  padding: 40px 0;
   border-bottom: 1px solid var(--line);
 
   opacity: 0;
@@ -1025,27 +1028,63 @@ main {
   transition-delay: 0.55s;
 }
 
-/* 番号 */
+/* 番号・英語・装飾 */
+.strength__visual {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 140px;
+}
 
+/* 麻の葉模様 */
+.strength__visual::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -35%);
+  background: url("../images/asanoha-sphere.svg") center / contain no-repeat;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 番号 */
 .strength__number {
   font-family: var(--font-serif);
-  font-size: 52px;
+  font-size: 64px;
   font-weight: 400;
+  font-style: italic;
   line-height: 1;
   letter-spacing: 0.02em;
+  color: #b49765;
+}
+
+/* 英語キーワード */
+.strength__en {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.12em;
   color: #94743d;
-  opacity: 1;
 }
 
 /* 文章 */
 .strength__inner {
   min-width: 0;
+  padding-left: 24px;
+  border-left: 1px solid rgba(180, 151, 101, 0.45);
   text-align: left;
 }
 
 .strength__title {
   margin: 0 0 10px;
-
   font-family: var(--font-serif);
   font-size: 21px;
   font-weight: 500;
@@ -1056,51 +1095,10 @@ main {
 
 .strength__text {
   margin: 0;
-
   font-size: 14px;
   line-height: 2;
   letter-spacing: 0.04em;
   color: var(--text-soft);
-}
-
-/* 英語キーワード */
-.strength__en {
-  justify-self: end;
-
-  font-family: var(--font-serif);
-  font-size: 13px;
-  font-style: italic;
-  letter-spacing: 0.12em;
-  color: #94743d;
-  opacity: 1;
-}
-
-/* Strength 上部の装飾 */
-.strength__decoration {
-  position: absolute;
-  bottom: calc(100% - 2px);
-  left: 0;
-  width: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* 装飾下端の継ぎ目補正 */
-.strength__decoration::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--bg-main);
-  pointer-events: none;
-}
-
-.strength__decoration img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* =========================
@@ -1124,22 +1122,6 @@ main {
 ========================= */
 .profile {
   position: relative;
-}
-
-/* Profile 上部の装飾 */
-.profile__decoration {
-  position: absolute;
-  bottom: calc(100% - 2px);
-  left: 0;
-  width: 100%;
-  pointer-events: none;
-}
-
-/* 装飾画像 */
-.profile__decoration img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .profile__inner {
@@ -2795,6 +2777,17 @@ main {
     margin-bottom: 40px;
   }
 
+  /* Strength */
+  .strength > .container {
+    width: min(100% - 80px, 1200px);
+  }
+
+  /* common widths */
+  .style__gallery {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
   /* service */
   .service__body {
     max-width: 768px;
@@ -2856,13 +2849,6 @@ main {
   .profile__kamon {
     width: 52px;
     margin: 0 0 18px;
-  }
-
-  /* common widths */
-  .strength__list,
-  .style__gallery {
-    max-width: 760px;
-    margin-inline: auto;
   }
 
   .reserve .container {
@@ -3058,6 +3044,37 @@ main {
   .header__cta {
     padding: 12px 16px;
   }
+
+  /* Strength */
+  .strength__list {
+    column-gap: 24px;
+  }
+
+  .strength__item {
+    grid-template-columns: 80px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .strength__number {
+    font-size: 48px;
+  }
+
+  .strength__en {
+    font-size: 12px;
+  }
+
+  .strength__visual::before {
+    width: 75px;
+    height: 75px;
+  }
+
+  .strength__inner {
+    padding-left: 12px;
+  }
+
+  .strength__title {
+    font-size: 17px;
+  }
 }
 
 /* =========================
@@ -3187,45 +3204,45 @@ main {
   }
 
   /* Strength */
+  .strength__list {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
   .strength__item {
-    grid-template-columns: 42px minmax(0, 1fr);
-    column-gap: 14px;
+    grid-template-columns: 70px minmax(0, 1fr);
+    column-gap: 10px;
     padding: 28px 0;
   }
 
-  .strength__number {
-    font-size: 25px;
+  .strength__inner {
+    padding-left: 12px;
   }
 
-  .strength__inner {
-    min-width: 0;
+  .strength__text {
+    font-size: 14px;
+  }
+
+  .strength__visual {
+    min-height: 110px;
+    gap: 8px;
+  }
+
+  .strength__visual::before {
+    width: 75px;
+    height: 75px;
+  }
+
+  .strength__number {
+    font-size: 44px;
+  }
+
+  .strength__en {
+    font-size: 11px;
   }
 
   .strength__title {
     font-size: 16px;
-  }
-
-  .strength__text {
-    font-size: 13px;
-  }
-
-  .strength__en {
-    display: none;
-  }
-
-  /* Profile 上部の装飾 */
-  .profile__decoration {
-    width: 100%;
-    left: 0;
-    transform: none;
-    overflow: hidden;
-  }
-
-  .profile__decoration img {
-    width: 250%;
-    max-width: none;
-    height: auto;
-    margin-left: -75%;
   }
 
   /* Style  */
