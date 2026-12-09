@@ -1358,13 +1358,10 @@ main {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--radius-md);
-
+  border-radius: 12px;
   cursor: zoom-in;
 
-  box-shadow:
-    0 18px 45px rgba(28, 47, 74, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 24px rgba(28, 47, 74, 0.06);
 
   transition:
     transform 0.5s ease,
@@ -1398,8 +1395,25 @@ main {
   margin-right: auto;
 }
 
+.style__divider {
+  width: 64px;
+  height: 1px;
+  margin: 56px auto 32px;
+  background: #b49765;
+}
+
+.style__subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  text-align: center;
+}
+
 .style__text {
-  margin-top: 48px;
+  margin-top: 20px;
   font-size: 14px;
   line-height: 2;
   letter-spacing: 0.08em;
@@ -1413,7 +1427,8 @@ main {
 
 /* オンラインショップへの導線 */
 .style__shop {
-  margin-top: 32px;
+  max-width: 320px;
+  margin: 32px auto 0;
   text-align: center;
 }
 
@@ -2820,12 +2835,15 @@ main {
     width: min(100% - 80px, 1200px);
   }
 
-  /* common widths */
-  .style__gallery {
-    max-width: 760px;
-    margin-inline: auto;
+  /* Style */
+  .style > .container {
+    width: min(100% - 80px, 1200px);
   }
 
+  .style__gallery {
+    max-width: 1000px;
+    margin-inline: auto;
+  }
   /* service */
   .service__body {
     max-width: 768px;
@@ -2906,7 +2924,7 @@ main {
   .style__gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 32px;
     align-items: stretch;
   }
 
