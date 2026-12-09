@@ -233,7 +233,6 @@ img {
 /* =========================
   Header
 ========================= */
-
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -243,6 +242,17 @@ img {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+/* Reserve表示時のヘッダー */
+.site-header.is-reserve-hidden:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .header__inner {
@@ -1122,6 +1132,33 @@ main {
 ========================= */
 .profile {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* 麻の葉の背景装飾 */
+.profile::before,
+.profile::after {
+  content: "";
+  position: absolute;
+  width: clamp(180px, 28vw, 400px);
+  aspect-ratio: 1;
+  background: url("../images/asanoha-sphere.svg") center / contain no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 右上 */
+.profile::before {
+  top: 20px;
+  right: -60px;
+}
+
+/* 左下 */
+.profile::after {
+  bottom: 20px;
+  left: -80px;
 }
 
 .profile__inner {
@@ -1132,7 +1169,7 @@ main {
 .profile__img {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: 12px;
   max-width: 260px;
   margin: 0 auto;
   box-shadow:
@@ -1161,10 +1198,11 @@ main {
 }
 
 .profile__text h3 {
-  margin: 0 0 12px;
+  margin: 0 0 20px;
   font-family: var(--font-serif);
-  font-size: 22px;
-  letter-spacing: 0.08em;
+  font-size: clamp(24px, 2.5vw, 28px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   color: var(--navy);
 }
 
@@ -1176,6 +1214,16 @@ main {
   color: var(--text-soft);
   max-width: 320px;
   margin-inline: auto;
+}
+
+/* 着付け師の肩書き */
+.profile__text .profile__role {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: #94743d;
 }
 
 /* 家紋 */
@@ -1224,11 +1272,11 @@ main {
     transform 1.2s ease;
 }
 
-/* 名前 */
+/* 肩書き・名前 */
+.profile-text-reveal .profile__role,
 .profile-text-reveal h3 {
   transition-delay: 0.6s;
 }
-
 /* 紹介文 */
 .profile-text-reveal p {
   transition-delay: 0.8s;
@@ -1361,22 +1409,6 @@ main {
 
 .style.section {
   padding-bottom: 120px;
-}
-
-/* Style 上部の装飾 */
-.style__decoration {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transform: translateY(-30%);
-  pointer-events: none;
-}
-
-.style__decoration img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* オンラインショップへの導線 */
@@ -2512,26 +2544,32 @@ main {
 ========================= */
 .fixed-line {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: 12px;
+  bottom: 12px;
   z-index: 300;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 15px 24px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: 999px;
 
-  background: rgba(28, 47, 74, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(28, 47, 74, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
 
   color: #fff;
   font-family: var(--font-serif);
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.06em;
 
-  box-shadow: 0 12px 30px rgba(28, 47, 74, 0.18);
+  box-shadow:
+    0 4px 16px rgba(28, 47, 74, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 
   transition:
     transform 0.3s ease,
@@ -2815,18 +2853,21 @@ main {
   }
 
   /* Profile - PC / Tablet */
+  .profile > .container {
+    width: min(100% - 80px, 1200px);
+  }
 
   .profile__inner {
     display: flex;
     align-items: center;
-    gap: 36px;
-    max-width: 720px;
-    margin: 40px auto 0;
+    gap: clamp(36px, 6vw, 80px);
+    max-width: 1000px;
+    margin: 48px auto 0;
   }
 
   .profile__img {
-    flex: 0 0 240px;
-    max-width: 240px;
+    flex: 0 0 40%;
+    max-width: 400px;
     margin: 0;
   }
 
@@ -2842,8 +2883,9 @@ main {
     margin-inline: 0;
   }
 
+  /* 紹介文の段落間隔 */
   .profile__text p + p {
-    margin-top: 14px;
+    margin-top: 20px;
   }
 
   .profile__kamon {
@@ -3267,22 +3309,6 @@ main {
     bottom: 25px;
   }
 
-  /* Style 境界の装飾 */
-  .style__decoration {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .style__decoration img {
-    width: 150%;
-    max-width: none;
-    height: auto;
-    margin-left: 0;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
   /* Style 背景装飾のアニメーション */
   .style.style-decoration-reveal.is-show::before,
   .style.style-decoration-reveal.is-show::after {
@@ -3396,6 +3422,10 @@ main {
   }
 
   /* Header */
+  .site-header {
+    transition: none;
+  }
+
   .header__cta:hover {
     transform: none;
   }

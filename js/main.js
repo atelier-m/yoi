@@ -536,6 +536,7 @@ if (voiceTrack && voiceCards.length && voiceDots.length) {
 const reserveSection = document.querySelector("#reserve, .menu-cta");
 
 const fixedLineButton = document.querySelector(".fixed-line");
+const siteHeader = document.querySelector(".site-header");
 
 if (reserveSection && fixedLineButton) {
   let isReserveVisible = false;
@@ -555,6 +556,10 @@ if (reserveSection && fixedLineButton) {
     (entries) => {
       isReserveVisible = entries[0].isIntersecting;
       updateFixedLine();
+
+      if (siteHeader && reserveSection.id === "reserve") {
+        siteHeader.classList.toggle("is-reserve-hidden", isReserveVisible);
+      }
     },
     {
       threshold: 0,
