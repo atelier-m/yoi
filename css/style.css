@@ -1625,6 +1625,12 @@ main {
   height: auto;
 }
 
+/* オンラインショップへの導線 */
+.style__shop {
+  margin-top: 32px;
+  text-align: center;
+}
+
 /* =========================
   Style - Animation
 ========================= */
@@ -2410,6 +2416,45 @@ main {
   line-height: 2;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.72);
+}
+
+/* 営業時間・お問い合わせのご案内 */
+.reserve__info {
+  max-width: 480px;
+  margin: 32px auto 0;
+}
+
+.reserve__info-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 24px;
+
+  margin: 0;
+  padding: 24px 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.reserve__info-list dt {
+  color: #c5a66b;
+}
+
+.reserve__info-list dd {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.reserve__info-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
 }
 
 .reserve__buttons {
