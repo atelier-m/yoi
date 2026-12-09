@@ -90,54 +90,29 @@ if (serviceImage) {
   observer.observe(serviceImage);
 }
 
-// Menu 料金一覧の時間差アニメーション
-const menuItems = document.querySelectorAll(".menu__item");
+// Menu & Area ゴールドの装飾
+const menuDivider = document.querySelector(".menu__divider");
 
-menuItems.forEach((item, index) => {
+if (menuDivider) {
+  menuDivider.classList.add("menu-divider-reveal");
+  observer.observe(menuDivider);
+}
+
+// Menu & Area カードの時間差アニメーション
+const menuOverviewItems = document.querySelectorAll(".menu-overview__item");
+
+menuOverviewItems.forEach((item, index) => {
   item.classList.add("menu-reveal");
-  item.style.transitionDelay = `${index * 0.2}s`;
+  item.style.transitionDelay = `${index * 0.25}s`;
   observer.observe(item);
 });
 
-// Menu 桜の装飾アニメーション
-const menuSection = document.querySelector(".menu");
+// Menu & Area 詳細ボタン
+const menuDetailLink = document.querySelector(".menu__detail-link");
 
-if (menuSection) {
-  menuSection.classList.add("menu-sakura-reveal");
-  observer.observe(menuSection);
-}
-
-// Menu 詳細ボタンのアニメーション
-const menuButton = document.querySelector(".menu__detail-link");
-
-if (menuButton) {
-  menuButton.classList.add("menu-button-reveal");
-  observer.observe(menuButton);
-}
-
-// Area 写真のアニメーション
-const areaVisual = document.querySelector(".area__visual");
-
-if (areaVisual) {
-  areaVisual.classList.add("area-visual-reveal");
-  observer.observe(areaVisual);
-}
-
-// Area 対応地域の時間差アニメーション
-const areaRegions = document.querySelectorAll(".area__region-list li");
-
-areaRegions.forEach((region, index) => {
-  region.classList.add("area-region-reveal");
-  region.style.transitionDelay = `${index * 0.2}s`;
-  observer.observe(region);
-});
-
-// Area 出張費・注意事項のアニメーション
-const areaInfo = document.querySelector(".area__info");
-
-if (areaInfo) {
-  areaInfo.classList.add("area-info-reveal");
-  observer.observe(areaInfo);
+if (menuDetailLink) {
+  menuDetailLink.classList.add("menu-button-reveal");
+  observer.observe(menuDetailLink);
 }
 
 // Profile 写真のアニメーション
