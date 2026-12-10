@@ -188,10 +188,8 @@ if (menuHero) {
   observer.observe(menuHero);
 }
 
-// 着付けメニュー 上部の装飾
-const menuDecorations = document.querySelectorAll(
-  ".adult__decoration, .children__decoration",
-);
+// 大人の着付け 上部の装飾
+const menuDecorations = document.querySelectorAll(".adult__decoration");
 
 menuDecorations.forEach((decoration) => {
   decoration.classList.add("menu-decoration-reveal");

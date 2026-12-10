@@ -15,20 +15,19 @@
   background: var(--bg-main);
 }
 
-/* 交互背景セクション */
+/* セクション背景の統一 */
 .subpage-main .section--alt {
-  background: var(--bg-soft);
+  background: var(--bg-main);
 }
 
 /* =========================
   02. Menu Hero
 ========================= */
-
-/* Menu-Hero */
 .menu-hero {
   position: relative;
   overflow: hidden;
   text-align: center;
+  padding: 64px 0 48px;
 }
 
 .menu-hero .container {
@@ -66,13 +65,13 @@
 /* 左上 */
 .menu-hero::before {
   top: 10px;
-  left: 20px;
+  left: max(5%, calc(50% - 460px));
   background-image: url("../images/sakura-outline_1.webp");
 }
 
 /* 右下 */
 .menu-hero::after {
-  right: 20px;
+  right: max(5%, calc(50% - 460px));
   bottom: 10px;
   background-image: url("../images/sakura-outline_2.webp");
 }
@@ -168,10 +167,44 @@
 /* =========================
   04. 大人の着付け・お子さまの着付け（装飾）
 ========================= */
-
-/* 大人の着付け */
 .menu-section--adult {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* 七宝文様：左上 */
+.menu-section--adult::before {
+  content: "";
+  position: absolute;
+  top: 80px;
+  left: -40px;
+  width: clamp(160px, 28vw, 240px);
+  aspect-ratio: 1;
+
+  background: url("../images/shippo-sphere.svg") center / contain no-repeat;
+
+  opacity: 0.15;
+  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.4));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 七宝文様：右下 */
+.menu-section--adult::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  bottom: 0;
+  width: clamp(160px, 25vw, 350px);
+  aspect-ratio: 1;
+
+  background: url("../images/shippo-sphere.svg") center / contain no-repeat;
+
+  opacity: 0.15;
+  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.4));
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* 大人の着付け 上部の装飾 */
@@ -186,8 +219,7 @@
 }
 
 /* 大人・お子さまの着付け 装飾画像共通 */
-.adult__decoration img,
-.children__decoration img {
+.adult__decoration img {
   display: block;
   width: 100%;
   height: auto;
@@ -196,21 +228,29 @@
 /* 七五三・お子さま */
 .menu-section--children {
   position: relative;
-}
-
-/* 七五三・お子さま 上部の装飾 */
-.children__decoration {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  isolation: isolate;
   overflow: hidden;
-  pointer-events: none;
 }
 
-/* 装飾下の余白調整 */
-.menu-section--adult .menu-heading,
-.menu-section--children .menu-heading {
+/* 七宝文様：左下 */
+.menu-section--children::before {
+  content: "";
+  position: absolute;
+  bottom: 20px;
+  left: -60px;
+  width: clamp(170px, 26vw, 380px);
+  aspect-ratio: 1;
+
+  background: url("../images/shippo-sphere.svg") center / contain no-repeat;
+
+  opacity: 0.15;
+  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.4));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 大人の着付け 装飾下の余白調整 */
+.menu-section--adult .menu-heading {
   padding-top: 46px;
 }
 
@@ -996,6 +1036,28 @@
     font-size: 17px;
   }
 
+  /* 大人の着付け：コンテンツ幅 */
+  .menu-section--adult > .container {
+    width: min(100% - 80px, 1200px);
+  }
+
+  /* 大人の着付け：写真付きレイアウト */
+  .menu-layout--adult {
+    grid-template-columns: minmax(0, 1fr) 42%;
+    max-width: 1040px;
+  }
+
+  /* 七五三・お子さま：コンテンツ幅 */
+  .menu-section--children > .container {
+    width: min(100% - 80px, 1200px);
+  }
+
+  /* 七五三・お子さま：写真付きレイアウト */
+  .menu-layout--children {
+    grid-template-columns: 38% minmax(0, 1fr);
+    max-width: 1000px;
+  }
+
   .area-detail__notice {
     max-width: 720px;
     padding: 26px 30px;
@@ -1007,6 +1069,10 @@
 ========================= */
 
 @media (max-width: 767px) {
+  .menu-hero {
+    padding: 40px 0 32px;
+  }
+
   .menu-hero::before,
   .menu-hero::after {
     width: 180px;
@@ -1022,18 +1088,16 @@
     bottom: -50px;
   }
 
-  /* 大人・お子さまの着付け 上部の装飾 */
-  .adult__decoration img,
-  .children__decoration img {
+  /* 大人の着付け 上部の装飾 */
+  .adult__decoration img {
     width: 250%;
     max-width: none;
     height: auto;
     margin-left: -75%;
   }
 
-  /* 装飾下の余白調整 */
-  .menu-section--adult .menu-heading,
-  .menu-section--children .menu-heading {
+  /* 大人の着付け 装飾下の余白調整 */
+  .menu-section--adult .menu-heading {
     padding-top: clamp(10px, calc(10vw - 26px), 50px);
   }
 

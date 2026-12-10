@@ -54,9 +54,71 @@
   color: var(--text-soft);
 }
 
+/* 段落間の余白 */
+.policy__content p + p {
+  margin-top: 12px;
+}
+
+/* 箇条書き */
+.policy__content ol,
+.policy__content ul {
+  margin: 12px 0;
+  padding-left: 1.5em;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.2;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+/* 事業者情報 */
+.policy__info {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 24px 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.2;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+/* 本文内のリンク */
+.policy__content a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.policy__content a:hover {
+  color: #94743d;
+}
+
+.policy__info dt {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.policy__info dd {
+  margin: 0;
+}
+
 /* プライバシーポリシーの冒頭文 */
 .policy__content > p:first-child {
   margin-bottom: 40px;
+}
+
+/* 制定日・改定日 */
+.policy__content .policy__date {
+  margin-top: 40px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--text-soft);
 }
 
 /* =========================
@@ -87,8 +149,25 @@
     line-height: 2;
   }
 
+  .policy__content ol,
+  .policy__content ul {
+    font-size: 13px;
+    line-height: 2;
+  }
+
   .policy__content > p:first-child {
     margin-bottom: 32px;
+  }
+
+  .policy__info {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .policy__info dd + dt {
+    margin-top: 12px;
   }
 }
 
