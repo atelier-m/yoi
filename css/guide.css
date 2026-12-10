@@ -1,4 +1,53 @@
 /* =========================
+  Guide - Foundation
+========================= */
+.guide-main {
+  background: var(--bg-soft);
+}
+
+/* =========================
+  Guide - Introduction
+========================= */
+.guide-intro {
+  padding-bottom: 64px;
+  text-align: center;
+  background: var(--bg-soft);
+}
+
+.guide-intro .section__title {
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: 0.12em;
+}
+
+/* 花の区切り線 */
+.guide-intro__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto;
+  color: #b49765;
+  font-size: 13px;
+}
+
+.guide-intro__divider::before,
+.guide-intro__divider::after {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: #b49765;
+}
+
+/* 導入文 */
+.guide-intro__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+}
+
+/* =========================
   Flow
 ========================= */
 .flow {
@@ -154,10 +203,6 @@
 /* =========================
   FAQ
 ========================= */
-.faq.section--alt {
-  padding-bottom: 0;
-}
-
 .faq {
   position: relative;
   text-align: center;
@@ -169,8 +214,8 @@
 
 .faq__item {
   position: relative;
-  padding: 0 0 34px;
-  margin-bottom: 34px;
+  margin: 0;
+  padding: 0;
   border-bottom: 1px solid transparent;
 }
 
@@ -190,7 +235,7 @@
   margin: 0 0 18px;
 
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: clamp(16px, 2vw, 20px);
   line-height: 1.8;
   letter-spacing: 0.06em;
   color: var(--navy);
@@ -198,10 +243,63 @@
   text-align: left;
 }
 
+/* FAQ アコーディオン */
+summary.faq__q {
+  position: relative;
+  display: block;
+  padding: 24px 40px 24px 0;
+  margin: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* マウス操作時のフォーカス枠 */
+summary.faq__q:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* キーボード操作時のフォーカス枠 */
+summary.faq__q:focus-visible {
+  outline: 2px solid #b49765;
+  outline-offset: 4px;
+}
+
+/* ブラウザ標準の三角マークを非表示 */
+summary.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+/* ＋アイコン */
+summary.faq__q::before,
+summary.faq__q::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 14px;
+  height: 1px;
+  background: #b49765;
+  transition: transform 0.3s ease;
+}
+
+summary.faq__q::before {
+  transform: translateY(-50%);
+}
+
+summary.faq__q::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* 開いたときは−に変更 */
+.faq__item[open] > summary.faq__q::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
 .faq__a {
   margin: 0;
+  padding: 0 24px 24px;
 
-  font-size: 14px;
+  font-size: clamp(15px, 1.8vw, 16px);
   line-height: 2;
   letter-spacing: 0.04em;
   color: var(--text-soft);
@@ -228,27 +326,14 @@
   translate: 0 6px;
 
   transition:
-    opacity 0.8s ease,
-    translate 0.8s ease;
+    opacity 0.4s ease,
+    translate 0.4s ease;
 
   transition-delay: var(--faq-delay, 0s);
 }
 
-/* 回答 */
-.faq-reveal .faq__a {
-  opacity: 0;
-  translate: 0 6px;
-
-  transition:
-    opacity 1.2s ease,
-    translate 1.2s ease;
-
-  transition-delay: calc(var(--faq-delay, 0s) + 0.35s);
-}
-
-/* 質問・回答の表示 */
-.faq-reveal.is-show .faq__q,
-.faq-reveal.is-show .faq__a {
+/* 質問の表示 */
+.faq-reveal.is-show .faq__q {
   opacity: 1;
   translate: 0 0;
 }
@@ -276,42 +361,14 @@
   opacity: 1;
 }
 
-/* 写真 */
-.faq-image-reveal img {
-  opacity: 0;
-  filter: blur(8px);
-
-  transition:
-    opacity 2s ease,
-    filter 2s ease;
-}
-
-.faq-image-reveal.is-show img {
-  opacity: 1;
-  filter: blur(0);
-}
-
-.sp-only {
-  display: none;
-}
-
 /* =========================
   PC Layout
 ========================= */
 @media (min-width: 768px) {
-  /* faq */
+  /* FAQ */
   .faq__list {
-    max-width: 1100px;
+    max-width: 800px;
     margin-inline: auto;
-
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 48px;
-  }
-
-  .faq__item {
-    margin: 0;
-    padding-bottom: 28px;
   }
 }
 
@@ -319,6 +376,14 @@
   - Smartphone -
 ========================= */
 @media (max-width: 767px) {
+  /* Guide Introduction */
+  .guide-intro {
+    padding-bottom: 48px;
+  }
+
+  .guide-intro__text br {
+    display: none;
+  }
   /* Flow */
   .flow {
     background-size: 55% auto;
@@ -348,12 +413,9 @@
 
   /* FAQ */
   .faq-reveal .faq__q,
-  .faq-reveal .faq__a,
-  .faq-note-reveal,
-  .faq-image-reveal img {
+  .faq-note-reveal {
     opacity: 1;
     translate: none;
-    filter: none;
   }
 
   .faq__item.faq-reveal::after {

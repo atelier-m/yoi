@@ -2327,6 +2327,11 @@ main {
   transform: translateY(12px);
 }
 
+/* スマートフォン専用表示 */
+.sp-only {
+  display: none;
+}
+
 /* =========================
   PC Layout
 ========================= */

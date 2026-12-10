@@ -12,12 +12,10 @@
       href="images/apple-touch-icon.png"
     />
 
-    <title>
-      着付け料金・メニュー・出張対応エリア｜京都の出張着付け 美宵 - YOI -
-    </title>
+    <title>ご予約の流れ・よくあるご質問｜京都の出張着付け 美宵 - YOI -</title>
     <meta
       name="description"
-      content="京都市の出張着付け「美宵 - YOI -」の着付けメニュー・料金一覧。振袖・訪問着・留袖・女袴・七五三などの着付け料金をはじめ、早朝料金・出張費・対応エリアをご案内します。着付けのご予約・ご相談はLINEより承ります。"
+      content="京都市の出張着付け「美宵 - YOI -」のご予約ガイド。ご予約から当日のお支度までの流れや、着付け時間・持ち物・お支払い・キャンセルなど、よくあるご質問をご案内します。ご予約・ご相談はLINEより承ります。"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,16 +101,14 @@
           aria-label="メインナビゲーション"
         >
           <a href="index.html#service">Service</a>
-          <a href="index.html#menu">Menu</a>
+          <a href="menu.html">Menu</a>
           <a href="index.html#style">Style</a>
-          <a href="index.html#flow">Flow</a>
-          <a href="index.html#faq">FAQ</a>
-          <a href="menu.html#reserve">Reserve</a>
+          <a href="#flow">Flow</a>
+          <a href="#faq">FAQ</a>
+          <a href="#reserve">Reserve</a>
 
           <div class="header__sns">
-            <a href="menu.html#reserve" class="header__line-btn">
-              LINEで予約する
-            </a>
+            <a href="#reserve" class="header__line-btn"> LINEで予約する </a>
 
             <a
               href="https://www.instagram.com/yoi.kimono/"
@@ -125,7 +121,7 @@
           </div>
         </nav>
 
-        <a href="menu.html#reserve" class="header__cta"> LINEで予約 </a>
+        <a href="#reserve" class="header__cta"> LINEで予約 </a>
 
         <button
           class="header__toggle"
@@ -142,7 +138,25 @@
       </div>
     </header>
 
-    <main class="subpage-main">
+    <main class="subpage-main guide-main">
+      <!-- Guide -->
+      <section class="guide-intro">
+        <div class="container">
+          <p class="section__label">Guide</p>
+
+          <h1 class="section__title">ご予約ガイド</h1>
+
+          <div class="guide-intro__divider" aria-hidden="true">
+            <span>❈</span>
+          </div>
+
+          <p class="guide-intro__text">
+            初めての方にも安心してご利用いただけるよう、<br />
+            ご予約の流れやよくあるご質問をご案内いたします。
+          </p>
+        </div>
+      </section>
+
       <!-- Flow -->
       <section id="flow" class="flow section">
         <div class="container">
@@ -222,30 +236,34 @@
 
           <div class="faq__list">
             <!-- 着付け時間 -->
-            <div class="faq__item">
-              <p class="faq__q">Q. 着付け時間はどのくらいですか？</p>
+            <details class="faq__item">
+              <summary class="faq__q">
+                Q. 着付け時間はどのくらいですか？
+              </summary>
               <p class="faq__a">
                 A.
                 肌着へのお着替えや補正を含め、大人お一人につき約40分が目安です。<br />
                 お子さまとお母さまのお二人の場合は、約60分が目安となります。<br />
                 お着物の種類やお支度の内容によって前後する場合がございます。
               </p>
-            </div>
+            </details>
 
             <!-- 複数人の着付け -->
-            <div class="faq__item">
-              <p class="faq__q">
+            <details class="faq__item">
+              <summary class="faq__q">
                 Q. 複数人の着付けをお願いすることはできますか？
-              </p>
+              </summary>
               <p class="faq__a">
                 A. ご家族やご友人同士など、複数人の着付けも承っております。<br />
                 人数やお支度の内容、ご希望の時間によっては対応が難しい場合もございますので、事前にご相談ください。
               </p>
-            </div>
+            </details>
 
             <!-- 持ち物・準備 -->
-            <div class="faq__item">
-              <p class="faq__q">Q. 持ち物は何を準備すればよいですか？</p>
+            <details class="faq__item">
+              <summary class="faq__q">
+                Q. 持ち物は何を準備すればよいですか？
+              </summary>
               <p class="faq__a">
                 A.
                 お着物の種類に合わせて、必要なものを事前にご案内いたします。<br />
@@ -253,11 +271,13 @@
                 着付け小物のレンタルは行っておりません。<br />
                 不足している小物がある場合は、事前にご相談ください。
               </p>
-            </div>
+            </details>
 
             <!-- オリジナル半衿 -->
-            <div class="faq__item">
-              <p class="faq__q">Q. オリジナル半衿は購入できますか？</p>
+            <details class="faq__item">
+              <summary class="faq__q">
+                Q. オリジナル半衿は購入できますか？
+              </summary>
               <p class="faq__a">
                 A.
                 美宵のオリジナル半衿は、オンラインショップにてご購入いただけます。<br />
@@ -265,40 +285,44 @@
                 当日のご購入も可能ですが、その日の着付けにはご使用いただけません。<br />
                 なお、半衿のレンタルは行っておらず、販売価格は出張着付け料金とは別になります。
               </p>
-            </div>
+            </details>
 
             <!-- 対応エリア -->
-            <div class="faq__item">
-              <p class="faq__q">Q. 対応エリアを教えてください。</p>
+            <details class="faq__item">
+              <summary class="faq__q">Q. 対応エリアを教えてください。</summary>
               <p class="faq__a">
                 A. 京都市の右京区・中京区・北区・上京区に対応しております。<br />
                 ※右京区は高雄山より北側（京北地域を含む）を除きます。<br />
                 ※北区は紫野・紫竹・小山・上賀茂・衣笠周辺に対応しております。<br />
                 対応エリア外のご依頼についても、お気軽にご相談ください。
               </p>
-            </div>
+            </details>
 
             <!-- 予約受付期間 -->
-            <div class="faq__item">
-              <p class="faq__q">Q. 予約はいつからできますか？</p>
+            <details class="faq__item">
+              <summary class="faq__q">Q. 予約はいつからできますか？</summary>
               <p class="faq__a">
                 A. ご希望日の6か月前よりご予約を承っております。<br />
                 直前や当日のご予約については、LINEよりお気軽にご相談ください。
               </p>
-            </div>
+            </details>
 
             <!-- ご相談・お見積もり -->
-            <div class="faq__item">
-              <p class="faq__q">Q. 相談や見積もりだけでも可能ですか？</p>
+            <details class="faq__item">
+              <summary class="faq__q">
+                Q. 相談や見積もりだけでも可能ですか？
+              </summary>
               <p class="faq__a">
                 A. ご相談・お見積もりは無料で承っております。<br />
                 ご予約を検討されている段階でも、お気軽にご相談ください。
               </p>
-            </div>
+            </details>
 
             <!-- キャンセル -->
-            <div class="faq__item">
-              <p class="faq__q">Q. キャンセルや日程変更はできますか？</p>
+            <details class="faq__item">
+              <summary class="faq__q">
+                Q. キャンセルや日程変更はできますか？
+              </summary>
               <p class="faq__a">
                 A.
                 お客様のご都合による前日17:00以降のキャンセルは、ご予約料金の100％を頂戴いたします。<br />
@@ -307,7 +331,7 @@
                 詳しくは<a href="law.html#cancel">キャンセル規定</a
                 >をご確認ください。
               </p>
-            </div>
+            </details>
           </div>
 
           <p class="faq__note">
@@ -323,8 +347,8 @@
           <p class="section__label">Reserve</p>
 
           <h2 class="reserve__title">
-            大切な一日を、<br />
-            安心して迎えるために。
+            心晴れる一日への、<br />
+            はじめの一歩を。
           </h2>
 
           <div class="reserve__divider" aria-hidden="true">
@@ -398,15 +422,15 @@
         <div class="footer__navigation">
           <nav class="footer__nav" aria-label="フッターナビゲーション">
             <a href="index.html#service">Service</a>
-            <a href="index.html#menu">Menu</a>
+            <a href="menu.html">Menu</a>
             <a href="index.html#style">Style</a>
-            <a href="index.html#flow">Flow</a>
-            <a href="index.html#faq">FAQ</a>
-            <a href="menu.html#reserve">Reserve</a>
+            <a href="#flow">Flow</a>
+            <a href="#faq">FAQ</a>
+            <a href="#reserve">Reserve</a>
           </nav>
 
           <div class="footer__sns">
-            <a href="menu.html#reserve" aria-label="LINEでご予約・ご相談">
+            <a href="#reserve" aria-label="LINEでご予約・ご相談">
               <img src="images/icon-line.png" alt="" loading="lazy" />
             </a>
 

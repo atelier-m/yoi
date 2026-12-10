@@ -264,14 +264,6 @@ areaDetailRegions.forEach((region, index) => {
   observer.observe(region);
 });
 
-// Menu Contact アニメーション
-const menuContact = document.querySelector(".menu-cta > .container");
-
-if (menuContact) {
-  menuContact.classList.add("menu-contact-reveal");
-  observer.observe(menuContact);
-}
-
 // スタイルギャラリーのライトボックス
 const lightboxImages = document.querySelectorAll(".js-lightbox");
 const lightbox = document.getElementById("lightbox");
@@ -501,7 +493,7 @@ if (voiceTrack && voiceCards.length && voiceDots.length) {
    Fixed LINE / Reserve
 ========================= */
 
-const reserveSection = document.querySelector("#reserve, .menu-cta");
+const reserveSection = document.querySelector("#reserve");
 
 const fixedLineButton = document.querySelector(".fixed-line");
 const siteHeader = document.querySelector(".site-header");
@@ -519,7 +511,7 @@ if (reserveSection && fixedLineButton) {
     );
   }
 
-  // Reserve / Contactに入ったら非表示
+  // Reserveに入ったら非表示
   const reserveObserver = new IntersectionObserver(
     (entries) => {
       isReserveVisible = entries[0].isIntersecting;
