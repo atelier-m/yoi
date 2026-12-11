@@ -558,25 +558,22 @@ main:has(> .hero) {
   background: var(--bg-soft);
 }
 
-/* 画像 */
-.hero__image {
-  position: relative;
-  min-height: max(58svh, 360px);
-
-  background: url("../images/yoi_hero.jpg") 70% center / cover no-repeat;
+.hero {
+  overflow: hidden;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(241, 236, 230, 0) 70%,
+      rgba(241, 236, 230, 0.65) 85%,
+      rgba(241, 236, 230, 0.85) 100%
+    ),
+    url("../images/yoi_hero.jpg") center / cover no-repeat;
 }
 
-.hero__image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    to bottom,
-    rgba(241, 236, 230, 0) 82%,
-    rgba(241, 236, 230, 0.35) 92%,
-    var(--bg-soft) 100%
-  );
+/* Hero メインビジュアル */
+.hero__image {
+  position: relative;
+  min-height: 48svh;
 }
 
 /* テキスト */
@@ -2855,11 +2852,6 @@ main:has(> .hero) {
   }
 
   /* hero */
-  .hero__image {
-    min-height: 52svh;
-    background-position: center;
-  }
-
   .hero__content {
     max-width: 540px;
     margin-top: -56px;
@@ -3233,8 +3225,19 @@ main:has(> .hero) {
 ========================= */
 
 @media (max-width: 767px) {
-  /* concept */
+  /* Hero */
+  .hero {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(241, 236, 230, 0) 50%,
+        rgba(241, 236, 230, 0.3) 75%,
+        rgba(241, 236, 230, 0.55) 100%
+      ),
+      url("../images/yoi_hero.jpg");
+  }
 
+  /* concept */
   .concept__lead br {
     display: none;
   }
@@ -3745,40 +3748,5 @@ main:has(> .hero) {
     .style.style-decoration-reveal.is-show::after {
       opacity: 0.3;
     }
-  }
-}
-
-/* Hero - PC背景透過 */
-.hero {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(241, 236, 230, 0) 70%,
-      rgba(241, 236, 230, 0.65) 85%,
-      rgba(241, 236, 230, 0.85) 100%
-    ),
-    url("../images/yoi_hero.jpg") center / cover no-repeat;
-}
-
-.hero__image {
-  background: none;
-  min-height: 48svh;
-}
-
-.hero__image::after {
-  background: none;
-}
-
-/* Hero - スマホ背景透過調整 */
-@media (max-width: 767px) {
-  .hero {
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(241, 236, 230, 0) 50%,
-        rgba(241, 236, 230, 0.3) 75%,
-        rgba(241, 236, 230, 0.55) 100%
-      ),
-      url("../images/yoi_hero.jpg");
   }
 }
