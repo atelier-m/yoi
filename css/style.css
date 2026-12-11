@@ -98,6 +98,54 @@ img {
   background: var(--bg-soft);
 }
 
+/* =========================
+   共通背景エリア
+========================= */
+.main-background {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(
+      circle at 100% 8%,
+      rgba(197, 166, 107, 0.3),
+      transparent 800px
+    ),
+    radial-gradient(
+      circle at 0% 24%,
+      rgba(197, 166, 107, 0.23),
+      transparent 650px
+    ),
+    radial-gradient(
+      circle at 95% 40%,
+      rgba(197, 166, 107, 0.27),
+      transparent 750px
+    ),
+    radial-gradient(
+      circle at 5% 56%,
+      rgba(197, 166, 107, 0.3),
+      transparent 800px
+    ),
+    radial-gradient(
+      circle at 100% 72%,
+      rgba(197, 166, 107, 0.23),
+      transparent 650px
+    ),
+    radial-gradient(
+      circle at 0% 90%,
+      rgba(197, 166, 107, 0.27),
+      transparent 750px
+    );
+}
+
+.main-background > .section,
+.main-background > .section--alt {
+  background-color: transparent;
+}
+
+/* 既存のセクション余白を維持 */
+.main-background > .section:first-of-type {
+  padding-top: var(--section-space-sp);
+}
+
 .section__label {
   margin: 0 0 14px;
   color: #80632f;
@@ -386,10 +434,23 @@ img {
 }
 
 .header__nav a {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  letter-spacing: 0.16em;
   color: var(--navy);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  position: relative;
+  opacity: 0.88;
+
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.header__nav a:hover {
+  color: #80632f;
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
 .header__sns {
@@ -2352,7 +2413,7 @@ main {
   letter-spacing: 0.05em;
   color: var(--text-soft);
   text-align: center;
-  opacity: 0.75;
+  opacity: 1;
 }
 
 /* 共通リンク */
@@ -2437,7 +2498,8 @@ main {
 }
 
 .footer__nav a:hover {
-  color: var(--navy);
+  color: #80632f;
+  opacity: 1;
   transform: translateY(-2px);
 }
 
@@ -2449,7 +2511,7 @@ main {
   bottom: -4px;
   width: 0;
   height: 1px;
-  background: var(--navy-soft);
+  background: currentColor;
   transform: translateX(-50%);
   transition: width 0.3s ease;
 }
@@ -2516,6 +2578,9 @@ main {
 
 .footer__links a:hover {
   color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 /* =========================
@@ -2593,6 +2658,88 @@ main {
 /* =========================
   PC Layout
 ========================= */
+/* タブレットのヘッダー調整 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header__inner {
+    width: calc(100% - 40px);
+  }
+
+  .header__nav {
+    gap: 16px;
+  }
+
+  .header__logo,
+  .header__cta {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .header__cta {
+    padding: 12px 16px;
+  }
+
+  /* Strength */
+  .strength__list {
+    column-gap: 24px;
+  }
+
+  .strength__item {
+    grid-template-columns: 80px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .strength__number {
+    font-size: 48px;
+  }
+
+  .strength__en {
+    font-size: 12px;
+  }
+
+  .strength__visual::before {
+    width: 75px;
+    height: 75px;
+  }
+
+  .strength__inner {
+    padding-left: 12px;
+  }
+
+  .strength__title {
+    font-size: 17px;
+  }
+
+  /* 七宝文様 */
+  .reserve::before {
+    width: 260px;
+    top: -50px;
+    left: -100px;
+  }
+
+  .reserve::after {
+    width: 300px;
+    bottom: -60px;
+    right: -120px;
+  }
+
+  /* 霞文様 */
+  .reserve > .container::before,
+  .reserve > .container::after {
+    width: 240px;
+    height: 160px;
+    opacity: 0.2;
+  }
+
+  .reserve > .container::before {
+    top: 100px;
+    right: -60px;
+  }
+
+  .reserve > .container::after {
+    bottom: 100px;
+    left: -60px;
+  }
+}
 
 @media (min-width: 768px) {
   .container {
@@ -2601,6 +2748,10 @@ main {
 
   .section {
     padding: var(--section-space) 0;
+  }
+
+  .main-background > .section:first-of-type {
+    padding-top: var(--section-space);
   }
 
   /* header */
@@ -2646,16 +2797,13 @@ main {
 
   .header__nav a::after {
     content: "";
-
     position: absolute;
-    left: 0;
+    left: 50%;
     bottom: -6px;
-
     width: 0;
     height: 1px;
-
     background: currentColor;
-
+    transform: translateX(-50%);
     transition: width 0.3s ease;
     opacity: 1;
   }
@@ -3035,13 +3183,9 @@ main {
     opacity: 0.88;
 
     transition:
+      color 0.3s ease,
       opacity 0.3s ease,
       transform 0.3s ease;
-  }
-
-  .footer__nav a:hover {
-    opacity: 1;
-    transform: translateX(2px);
   }
 
   .footer__links {
@@ -3054,86 +3198,21 @@ main {
   }
 }
 
-/* タブレットのヘッダー調整 */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .header__inner {
-    width: calc(100% - 40px);
+/* Service - PC */
+@media (min-width: 1024px) {
+  .service__body {
+    max-width: 828px;
+    grid-template-columns: 1fr 400px;
   }
 
-  .header__nav {
-    gap: 16px;
+  .service__image img {
+    width: 400px;
+    height: 400px;
   }
 
-  .header__logo,
-  .header__cta {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  .header__cta {
-    padding: 12px 16px;
-  }
-
-  /* Strength */
-  .strength__list {
-    column-gap: 24px;
-  }
-
-  .strength__item {
-    grid-template-columns: 80px minmax(0, 1fr);
-    column-gap: 12px;
-  }
-
-  .strength__number {
-    font-size: 48px;
-  }
-
-  .strength__en {
-    font-size: 12px;
-  }
-
-  .strength__visual::before {
-    width: 75px;
-    height: 75px;
-  }
-
-  .strength__inner {
-    padding-left: 12px;
-  }
-
-  .strength__title {
-    font-size: 17px;
-  }
-
-  /* 七宝文様 */
-  .reserve::before {
-    width: 260px;
-    top: -50px;
-    left: -100px;
-  }
-
-  .reserve::after {
-    width: 300px;
-    bottom: -60px;
-    right: -120px;
-  }
-
-  /* 霞文様 */
-  .reserve > .container::before,
-  .reserve > .container::after {
-    width: 240px;
-    height: 160px;
-    opacity: 0.2;
-  }
-
-  .reserve > .container::before {
-    top: 100px;
-    right: -60px;
-  }
-
-  .reserve > .container::after {
-    bottom: 100px;
-    left: -60px;
+  .service__image::before {
+    width: 414px;
+    height: 414px;
   }
 }
 
@@ -3421,7 +3500,16 @@ main {
   }
 
   .footer__nav a {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--navy);
     text-align: left;
+    opacity: 0.88;
+  }
+
+  /* Footer - SNS */
+  .footer__sns {
+    margin-top: 12px;
   }
 
   .sp-only {
@@ -3490,7 +3578,8 @@ main {
     transition: none;
   }
 
-  .header__cta:hover {
+  .header__cta:hover,
+  .header__nav a:hover {
     transform: none;
   }
 

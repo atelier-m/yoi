@@ -122,6 +122,24 @@ summary.faq__q::after {
   text-align: left;
 }
 
+/* 回答内のテキストリンク */
+.faq__a a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.3s ease;
+}
+
+.faq__a a:hover {
+  color: #b49765;
+}
+
+.faq__a a:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
 .faq__note {
   margin-top: 46px;
 
@@ -134,46 +152,86 @@ summary.faq__q::after {
 /* =========================
   FAQ - Animation
 ========================= */
+/* 導入文 */
+.faq-lead-reveal {
+  opacity: 0;
+}
+
+.faq-lead-reveal.is-show {
+  animation: faq-lead-fade 1.4s ease 0.8s both;
+}
+
+@keyframes faq-lead-fade {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
 
 /* 質問 */
 .faq-reveal .faq__q {
   opacity: 0;
-  translate: 0 6px;
-
-  transition:
-    opacity 0.4s ease,
-    translate 0.4s ease;
-
-  transition-delay: var(--faq-delay, 0s);
 }
 
 /* 質問の表示 */
 .faq-reveal.is-show .faq__q {
-  opacity: 1;
-  translate: 0 0;
+  animation: faq-question-fade 0.4s ease var(--faq-delay, 0s) both;
+}
+
+@keyframes faq-question-fade {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* 区切り線 */
 .faq__item.faq-reveal::after {
   transform: scaleX(0);
   transform-origin: left;
-
-  transition: transform 1s ease;
-  transition-delay: calc(var(--faq-delay, 0s) + 0.65s);
 }
 
 .faq__item.faq-reveal.is-show::after {
-  transform: scaleX(1);
+  animation: faq-line-reveal 1s ease calc(var(--faq-delay, 0s) + 0.65s) both;
+}
+
+@keyframes faq-line-reveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* 補足文 */
 .faq-note-reveal {
   opacity: 0;
-  transition: opacity 1.4s ease;
 }
 
 .faq-note-reveal.is-show {
-  opacity: 1;
+  animation: faq-note-fade 1.8s ease 0.6s both;
+}
+
+@keyframes faq-note-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* =========================
@@ -197,14 +255,22 @@ summary.faq__q::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* FAQ */
+  /* FAQ - テキスト */
+  .faq-lead-reveal,
+  .faq-lead-reveal.is-show,
   .faq-reveal .faq__q,
-  .faq-note-reveal {
+  .faq-reveal.is-show .faq__q,
+  .faq-note-reveal,
+  .faq-note-reveal.is-show {
+    animation: none;
     opacity: 1;
     translate: none;
   }
 
-  .faq__item.faq-reveal::after {
+  /* FAQ - 区切り線 */
+  .faq__item.faq-reveal::after,
+  .faq__item.faq-reveal.is-show::after {
+    animation: none;
     transform: none;
   }
 }

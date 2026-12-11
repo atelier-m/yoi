@@ -10,14 +10,30 @@
   background: var(--bg-main);
 }
 
-/* 通常セクション */
-.subpage-main .section {
-  background: var(--bg-main);
+/* 共通背景エリア内の背景を透過 */
+.subpage-main .main-background .section,
+.subpage-main .main-background .section--alt {
+  background-color: transparent;
 }
 
-/* セクション背景の統一 */
-.subpage-main .section--alt {
-  background: var(--bg-main);
+/* Menu - 共通背景グラデーション */
+.main-background {
+  background-image:
+    radial-gradient(
+      circle at 100% 10%,
+      rgba(197, 166, 107, 0.3),
+      transparent 800px
+    ),
+    radial-gradient(
+      circle at 0% 50%,
+      rgba(197, 166, 107, 0.23),
+      transparent 650px
+    ),
+    radial-gradient(
+      circle at 100% 90%,
+      rgba(197, 166, 107, 0.27),
+      transparent 750px
+    );
 }
 
 /* =========================

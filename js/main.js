@@ -581,6 +581,14 @@ if (flowList) {
   observer.observe(flowList);
 }
 
+// FAQ 導入文のアニメーション
+const faqLead = document.querySelector(".faq__lead");
+
+if (faqLead) {
+  faqLead.classList.add("faq-lead-reveal");
+  observer.observe(faqLead);
+}
+
 // FAQ 質問・回答の時間差アニメーション
 const faqItems = document.querySelectorAll(".faq__item");
 
