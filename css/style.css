@@ -2310,7 +2310,7 @@ main {
 
 .footer {
   position: relative;
-  background: var(--bg-main);
+  background: #ede7df;
   padding: 48px 0 32px;
   margin-top: 0;
   z-index: 1;
@@ -2363,6 +2363,59 @@ main {
     color 0.3s ease,
     transform 0.3s ease,
     letter-spacing 0.3s ease;
+}
+
+/* ページトップへ戻る */
+.footer .footer__pagetop {
+  position: absolute;
+  top: 24px;
+  right: 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--navy);
+}
+
+/* 円形ボタン */
+.footer__pagetop-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* 上向き矢印 */
+.footer__pagetop-icon::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  transform: translateY(3px) rotate(45deg);
+}
+
+/* 英字ラベル */
+.footer__pagetop-label {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+/* ホバー */
+.footer__pagetop:hover .footer__pagetop-icon {
+  background-color: var(--navy);
+  color: var(--white);
 }
 
 /* =========================
@@ -2941,6 +2994,10 @@ main {
   }
 
   /* footer */
+  .footer .footer__pagetop {
+    right: 24px;
+  }
+
   .footer__inner {
     display: flex;
     justify-content: center;
@@ -3347,6 +3404,12 @@ main {
   .reserve > .container::after {
     bottom: 80px;
     left: -50px;
+  }
+
+  /* Footer - PAGE TOP */
+  .footer .footer__pagetop {
+    top: 20px;
+    right: 16px;
   }
 
   .footer__nav {
