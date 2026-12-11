@@ -196,6 +196,16 @@ menuDecorations.forEach((decoration) => {
   observer.observe(decoration);
 });
 
+// 着付けメニュー 七宝文様のアニメーション
+const shippoSections = document.querySelectorAll(
+  ".menu-section--adult, .menu-section--children",
+);
+
+shippoSections.forEach((section) => {
+  section.classList.add("shippo-reveal");
+  observer.observe(section);
+});
+
 // 着付けメニュー 料金一覧
 const dressingMenuLists = document.querySelectorAll(
   ".menu-section--adult .menu-list, .menu-section--children .menu-list",

@@ -103,8 +103,9 @@
   opacity: 1;
 }
 
-/* 説明文 */
-.menu-hero-reveal .section__text {
+/* 説明文・税込表記 */
+.menu-hero-reveal .section__text,
+.menu-hero-reveal .menu-tax-note {
   opacity: 0;
   translate: 0 8px;
 
@@ -115,7 +116,8 @@
   transition-delay: 0.8s;
 }
 
-.menu-hero-reveal.is-show .section__text {
+.menu-hero-reveal.is-show .section__text,
+.menu-hero-reveal.is-show .menu-tax-note {
   opacity: 1;
   translate: 0 0;
 }
@@ -252,6 +254,26 @@
 /* 大人の着付け 装飾下の余白調整 */
 .menu-section--adult .menu-heading {
   padding-top: 46px;
+}
+
+/* 七宝文様のフェードイン */
+.menu-section--adult.shippo-reveal::before,
+.menu-section--adult.shippo-reveal::after,
+.menu-section--children.shippo-reveal::before {
+  opacity: 0;
+  transition: opacity 2.5s ease;
+}
+
+/* 七宝文様の表示 */
+.menu-section--adult.shippo-reveal.is-show::before,
+.menu-section--adult.shippo-reveal.is-show::after,
+.menu-section--children.shippo-reveal.is-show::before {
+  opacity: 0.15;
+}
+
+/* 大人の着付け：右下の表示を少し遅らせる */
+.menu-section--adult.shippo-reveal::after {
+  transition-delay: 0.5s;
 }
 
 /* =========================
@@ -484,17 +506,6 @@
 
 .usage-item.usage-reveal.is-show {
   border-color: #c1b094;
-  background-color: rgba(255, 250, 245, 0.72);
-}
-
-/* 内側の装飾枠 */
-.usage-reveal::before {
-  opacity: 0;
-  transition: opacity 1.2s ease 0.25s;
-}
-
-.usage-reveal.is-show::before {
-  opacity: 1;
 }
 
 /* 早朝料金の見出し・料金詳細 */
@@ -966,10 +977,11 @@
 @media (min-width: 1024px) {
   .menu-item {
     transition:
+      opacity 1.2s ease var(--menu-delay, 0s),
+      translate 1.2s ease var(--menu-delay, 0s),
       background 0.3s ease,
       padding 0.3s ease;
   }
-
   .menu-item:hover {
     padding-left: 22px;
     padding-right: 22px;
@@ -1219,9 +1231,17 @@
   /* Menu Hero */
   .menu-hero.menu-hero-reveal::before,
   .menu-hero.menu-hero-reveal::after,
-  .menu-hero-reveal .section__text {
+  .menu-hero-reveal .section__text,
+  .menu-hero-reveal .menu-tax-note {
     opacity: 1;
     translate: none;
+  }
+
+  /* 七宝文様 */
+  .menu-section--adult.shippo-reveal::before,
+  .menu-section--adult.shippo-reveal::after,
+  .menu-section--children.shippo-reveal::before {
+    opacity: 0.15;
   }
 
   /* Dressing Menu */
@@ -1231,6 +1251,7 @@
     translate: none;
   }
 
+  /* 写真 */
   .menu-image-reveal img,
   .menu-layout--children .menu-image-reveal img {
     clip-path: none;
@@ -1239,15 +1260,19 @@
   /* Additional Fee */
   .usage-item.usage-reveal {
     border-color: #c1b094;
-    background-color: rgba(255, 250, 245, 0.72);
+    background-color: transparent;
   }
 
-  .usage-reveal::before,
-  .usage-reveal .fee-corner,
   .usage-reveal .usage-item__label,
   .usage-reveal .usage-item__detail {
     opacity: 1;
     translate: none;
+  }
+
+  /* Service Area - 霞文様 */
+  .area-detail.area-detail-reveal::before,
+  .area-detail.area-detail-reveal::after {
+    opacity: 0.3;
   }
 
   /* Service Area */

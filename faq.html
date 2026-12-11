@@ -12,11 +12,24 @@
       href="images/apple-touch-icon.png"
     />
 
-    <title>ご予約の流れ・よくあるご質問｜京都の出張着付け 美宵 - YOI -</title>
+    <title>よくあるご質問｜京都市の出張着付け 美宵 - YOI -</title>
     <meta
       name="description"
-      content="京都市の出張着付け「美宵 - YOI -」のご予約ガイド。ご予約から当日のお支度までの流れや、着付け時間・持ち物・お支払い・キャンセルなど、よくあるご質問をご案内します。ご予約・ご相談はLINEより承ります。"
+      content="京都市の出張着付け 美宵 - YOI - のよくあるご質問。着付けの所要時間や持ち物、ご予約、お支払い、キャンセルなどについてご案内します。"
     />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="美宵 - YOI -" />
+    <meta
+      property="og:title"
+      content="よくあるご質問｜京都市の出張着付け 美宵 - YOI -"
+    />
+    <meta
+      property="og:description"
+      content="着付けの所要時間や持ち物、ご予約、お支払い、キャンセルなどについてご案内します。"
+    />
+    <meta property="og:locale" content="ja_JP" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +39,7 @@
     />
 
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/guide.css" />
+    <link rel="stylesheet" href="css/faq.css" />
 
     <!-- JavaScript無効時の表示対応 -->
     <noscript>
@@ -103,8 +116,8 @@
           <a href="index.html#service">Service</a>
           <a href="menu.html">Menu</a>
           <a href="index.html#style">Style</a>
-          <a href="#flow">Flow</a>
-          <a href="#faq">FAQ</a>
+          <a href="index.html#flow">Flow</a>
+          <a href="faq.html">FAQ</a>
           <a href="#reserve">Reserve</a>
 
           <div class="header__sns">
@@ -138,103 +151,18 @@
       </div>
     </header>
 
-    <main class="subpage-main guide-main">
+    <main class="subpage-main faq-main">
       <!-- 固定LINE予約ボタン -->
       <a href="#reserve" class="fixed-line is-hidden">LINEで予約</a>
-      <!-- Guide -->
-      <section class="guide-intro">
-        <div class="container">
-          <p class="section__label">Guide</p>
-
-          <h1 class="section__title">ご予約ガイド</h1>
-
-          <div class="guide-intro__divider" aria-hidden="true">
-            <span>❈</span>
-          </div>
-
-          <p class="guide-intro__text">
-            初めての方にも安心してご利用いただけるよう、<br />
-            ご予約の流れやよくあるご質問をご案内いたします。
-          </p>
-        </div>
-      </section>
-
-      <!-- Flow -->
-      <section id="flow" class="flow section">
-        <div class="container">
-          <p class="section__label">Flow</p>
-
-          <h2 class="section__title">ご予約の流れ</h2>
-
-          <div class="flow__layout">
-            <!-- 左側：ご予約の流れ -->
-            <div class="flow__main">
-              <div class="flow__list">
-                <div class="flow__item">
-                  <span class="flow__num">01</span>
-                  <div class="flow__content">
-                    <h3>LINEよりご相談</h3>
-                    <p>
-                      ご希望の日時や内容を、<br />
-                      LINEよりお気軽にご相談ください。
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flow__item">
-                  <span class="flow__num">02</span>
-                  <div class="flow__content">
-                    <h3>日程・内容のご確認</h3>
-                    <p>
-                      ご希望に合わせて、日程や詳細を確認いたします。<br />
-                      着付けの日時と人数が決まりましたら、ご予約確定となります。
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flow__item">
-                  <span class="flow__num">03</span>
-                  <div class="flow__content">
-                    <h3>当日ご訪問・着付け</h3>
-                    <p>
-                      ご指定の場所へお伺いし、<br />
-                      心地よくお過ごしいただけるよう、<br />
-                      丁寧に着付けを行います。
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flow__item">
-                  <span class="flow__num">04</span>
-                  <div class="flow__content">
-                    <h3>お支払い</h3>
-                    <p>
-                      現金払い、または銀行振込に対応しております。<br />
-                      現金払いは着付け当日、銀行振込はご予約日の前日までにお願いいたします。<br />
-                      ※振込手数料はお客様のご負担となります。
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- LINEへの導線 -->
-          <div class="flow__cta">
-            <p class="flow__cta-text">
-              ご不明点がある方も、まずはLINEよりお気軽にご相談ください。
-            </p>
-
-            <a href="#reserve" class="btn btn--primary"> LINEで相談する </a>
-          </div>
-        </div>
-      </section>
-
       <!-- FAQ -->
       <section id="faq" class="faq section">
         <div class="container">
           <p class="section__label">FAQ</p>
-          <h2 class="section__title">よくあるご質問</h2>
+          <h1 class="section__title">よくあるご質問</h1>
+          <p class="faq__lead">
+            初めての方にも安心してご利用いただけるよう、<br />
+            着付けやご予約に関するよくあるご質問をまとめました。
+          </p>
 
           <div class="faq__list">
             <!-- 着付け時間 -->
@@ -426,8 +354,8 @@
             <a href="index.html#service">Service</a>
             <a href="menu.html">Menu</a>
             <a href="index.html#style">Style</a>
-            <a href="#flow">Flow</a>
-            <a href="#faq">FAQ</a>
+            <a href="index.html#flow">Flow</a>
+            <a href="faq.html">FAQ</a>
             <a href="#reserve">Reserve</a>
           </nav>
 

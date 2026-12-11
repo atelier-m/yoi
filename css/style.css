@@ -1544,6 +1544,159 @@ main {
 }
 
 /* =========================
+  Flow
+========================= */
+.flow {
+  position: relative;
+  background-image: url("../images/flow-sakura.webp");
+  background-repeat: no-repeat;
+  background-position: right 80px;
+  background-size: 42% auto;
+}
+
+.flow__layout {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  position: relative;
+}
+
+.flow__main {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  min-width: 0;
+}
+
+/* ステップ一覧 */
+.flow__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 各ステップ */
+.flow__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  padding-bottom: 36px;
+}
+
+.flow__item:last-child {
+  padding-bottom: 0;
+}
+
+/* 番号 */
+.flow__num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(28, 47, 74, 0.2);
+  border-radius: 50%;
+  background: var(--bg-main);
+
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--navy);
+}
+
+/* 番号をつなぐ縦ライン */
+.flow__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: 0;
+  left: 27px;
+  width: 1px;
+  background: rgba(28, 47, 74, 0.16);
+}
+
+/* テキスト */
+.flow__content {
+  min-width: 0;
+  padding-top: 6px;
+  text-align: left;
+}
+
+.flow__content h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--navy);
+}
+
+.flow__content p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+/* LINEへの導線 */
+.flow__cta {
+  max-width: 520px;
+  margin: 40px auto 0;
+  text-align: center;
+}
+
+.flow__cta-text {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--text-soft);
+}
+
+/* =========================
+  Flow - Animation
+========================= */
+
+/* 番号と説明文の初期状態 */
+.flow-reveal .flow__num,
+.flow-reveal .flow__content {
+  opacity: 0;
+  scale: 0.92;
+  transform-origin: left top;
+
+  transition:
+    opacity 0.5s cubic-bezier(0.2, 0.75, 0.3, 1),
+    scale 0.5s cubic-bezier(0.2, 0.75, 0.3, 1);
+
+  transition-delay: var(--flow-delay, 0s);
+}
+
+/* 番号と説明文の表示 */
+.flow-reveal.is-show .flow__num,
+.flow-reveal.is-show .flow__content {
+  opacity: 1;
+  scale: 1;
+}
+
+/* 縦ラインの初期状態 */
+.flow-reveal .flow__item:not(:last-child)::after {
+  transform: scaleY(0);
+  transform-origin: top;
+
+  transition: transform 0.35s ease-in-out;
+  transition-delay: calc(var(--flow-delay, 0s) + 0.35s);
+}
+
+/* 縦ラインを上から下へ伸ばす */
+.flow-reveal.is-show .flow__item:not(:last-child)::after {
+  transform: scaleY(1);
+}
+
+/* =========================
   Voice
 ========================= */
 .voice {
@@ -1886,10 +2039,72 @@ main {
 
 .reserve {
   margin-top: 0;
-  background: var(--navy);
+  background: linear-gradient(
+    160deg,
+    #16263c 0%,
+    var(--navy) 30%,
+    #263d57 55%,
+    var(--navy) 80%,
+    #16263c 100%
+  );
   color: #fff;
   text-align: center;
   padding: 96px 0 110px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Reserve 七宝文様 */
+.reserve::before,
+.reserve::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  background: url("../images/shippo-sphere.svg") center / contain no-repeat;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 左上 */
+.reserve::before {
+  width: 380px;
+  top: -60px;
+  left: -100px;
+}
+
+/* 右下 */
+.reserve::after {
+  width: 440px;
+  bottom: -80px;
+  right: -120px;
+}
+
+/* Reserve 霞文様 */
+.reserve > .container::before,
+.reserve > .container::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 240px;
+  background: url("../images/area-kasumi.webp") center / contain no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 右上 */
+.reserve > .container::before {
+  top: 100px;
+  right: -40px;
+}
+
+/* 左下 */
+.reserve > .container::after {
+  bottom: 100px;
+  left: -40px;
 }
 
 .reserve .section__label {
@@ -1898,11 +2113,7 @@ main {
 
 /* Reserve 装飾 */
 .reserve__divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 28px 0 22px;
+  display: none;
 }
 
 .reserve__divider::before,
@@ -1929,7 +2140,7 @@ main {
 }
 
 .reserve__text {
-  margin: 0;
+  margin: 32px 0 0;
   font-size: 14px;
   line-height: 2;
   letter-spacing: 0.06em;
@@ -1948,10 +2159,11 @@ main {
   gap: 16px 24px;
 
   margin: 0;
-  padding: 24px 0;
+  padding: 24px;
 
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(197, 166, 107, 0.45);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.025);
 
   font-size: 14px;
   line-height: 1.9;
@@ -1994,7 +2206,7 @@ main {
 }
 
 .reserve__btn--line {
-  background: #fff;
+  background: var(--bg-main);
   color: var(--navy);
   font-weight: 500;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
@@ -2002,9 +2214,9 @@ main {
 
 .reserve__btn--instagram {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #fff;
-  opacity: 0.7;
+  border: 1px solid #c5a66b;
+  color: #f7f3ee;
+  opacity: 1;
 }
 
 .reserve__note {
@@ -2076,7 +2288,7 @@ main {
 
 /* Instagramボタン */
 .reserve-reveal .reserve__btn--instagram {
-  transition-delay: 1.75s;
+  opacity: 1;
 }
 
 .reserve-reveal.is-show .reserve__btn--line {
@@ -2085,7 +2297,7 @@ main {
 }
 
 .reserve-reveal.is-show .reserve__btn--instagram {
-  opacity: 0.7;
+  opacity: 1;
   translate: 0 0;
 }
 
@@ -2842,6 +3054,37 @@ main {
   .strength__title {
     font-size: 17px;
   }
+
+  /* 七宝文様 */
+  .reserve::before {
+    width: 260px;
+    top: -50px;
+    left: -100px;
+  }
+
+  .reserve::after {
+    width: 300px;
+    bottom: -60px;
+    right: -120px;
+  }
+
+  /* 霞文様 */
+  .reserve > .container::before,
+  .reserve > .container::after {
+    width: 240px;
+    height: 160px;
+    opacity: 0.2;
+  }
+
+  .reserve > .container::before {
+    top: 100px;
+    right: -60px;
+  }
+
+  .reserve > .container::after {
+    bottom: 100px;
+    left: -60px;
+  }
 }
 
 /* =========================
@@ -3040,6 +3283,20 @@ main {
     opacity: 0.3;
   }
 
+  /* Flow */
+  .flow {
+    background-size: 55% auto;
+    background-position: right bottom -60px;
+  }
+
+  .flow__layout {
+    margin-top: 36px;
+  }
+
+  .flow__main {
+    width: 100%;
+  }
+
   /* Voice */
   .voice .section__title {
     font-size: 22px;
@@ -3053,6 +3310,50 @@ main {
   /* Reserve */
   .reserve__title {
     font-size: 24px;
+  }
+
+  .reserve__info-list {
+    padding: 20px 16px;
+    column-gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  /* Reserve 休業日の改行 */
+  .reserve__holiday {
+    display: block;
+  }
+
+  /* 七宝文様 */
+  .reserve::before {
+    width: 180px;
+    top: -30px;
+    left: -70px;
+    opacity: 0.12;
+  }
+
+  .reserve::after {
+    width: 220px;
+    bottom: -50px;
+    right: -90px;
+    opacity: 0.12;
+  }
+
+  /* 霞文様 */
+  .reserve > .container::before,
+  .reserve > .container::after {
+    width: 160px;
+    height: 107px;
+    opacity: 0.15;
+  }
+
+  .reserve > .container::before {
+    top: 80px;
+    right: -50px;
+  }
+
+  .reserve > .container::after {
+    bottom: 80px;
+    left: -50px;
   }
 
   .footer__nav {
@@ -3211,6 +3512,17 @@ main {
     opacity: 0.4;
   }
 
+  /* Flow */
+  .flow-reveal .flow__num,
+  .flow-reveal .flow__content {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .flow-reveal .flow__item:not(:last-child)::after {
+    transform: scaleY(1);
+  }
+
   /* Voice */
   .voice-head-reveal .voice__divider span,
   .voice-head-reveal .voice__lead,
@@ -3240,8 +3552,9 @@ main {
     translate: none;
   }
 
-  .reserve-reveal .reserve__btn--instagram {
-    opacity: 0.7;
+  .reserve-reveal.is-show .reserve__btn--instagram {
+    opacity: 1;
+    translate: 0 0;
   }
 
   .reserve-reveal .reserve__divider::before,

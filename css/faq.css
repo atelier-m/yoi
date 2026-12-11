@@ -1,0 +1,210 @@
+/* =========================
+  FAQ - Foundation
+========================= */
+.faq-main {
+  background: var(--bg-main);
+}
+
+/* =========================
+  FAQ
+========================= */
+.faq {
+  position: relative;
+  text-align: center;
+}
+
+/* 導入文 */
+.faq__lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.faq__list {
+  margin-top: 52px;
+}
+
+.faq__item {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid transparent;
+}
+
+/* 質問と回答の区切り線 */
+.faq__item::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(28, 47, 74, 0.08);
+  pointer-events: none;
+}
+
+.faq__q {
+  margin: 0 0 18px;
+
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+
+  text-align: left;
+}
+
+/* FAQ アコーディオン */
+summary.faq__q {
+  position: relative;
+  display: block;
+  padding: 24px 40px 24px 0;
+  margin: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* マウス操作時のフォーカス枠 */
+summary.faq__q:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* キーボード操作時のフォーカス枠 */
+summary.faq__q:focus-visible {
+  outline: 2px solid #b49765;
+  outline-offset: 4px;
+}
+
+/* ブラウザ標準の三角マークを非表示 */
+summary.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+/* ＋アイコン */
+summary.faq__q::before,
+summary.faq__q::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 14px;
+  height: 1px;
+  background: #b49765;
+  transition: transform 0.3s ease;
+}
+
+summary.faq__q::before {
+  transform: translateY(-50%);
+}
+
+summary.faq__q::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* 開いたときは−に変更 */
+.faq__item[open] > summary.faq__q::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+.faq__a {
+  margin: 0;
+  padding: 0 24px 24px;
+
+  font-size: clamp(15px, 1.8vw, 16px);
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+
+  text-align: left;
+}
+
+.faq__note {
+  margin-top: 46px;
+
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.05em;
+  color: var(--silver-deep);
+}
+
+/* =========================
+  FAQ - Animation
+========================= */
+
+/* 質問 */
+.faq-reveal .faq__q {
+  opacity: 0;
+  translate: 0 6px;
+
+  transition:
+    opacity 0.4s ease,
+    translate 0.4s ease;
+
+  transition-delay: var(--faq-delay, 0s);
+}
+
+/* 質問の表示 */
+.faq-reveal.is-show .faq__q {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 区切り線 */
+.faq__item.faq-reveal::after {
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 1s ease;
+  transition-delay: calc(var(--faq-delay, 0s) + 0.65s);
+}
+
+.faq__item.faq-reveal.is-show::after {
+  transform: scaleX(1);
+}
+
+/* 補足文 */
+.faq-note-reveal {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.faq-note-reveal.is-show {
+  opacity: 1;
+}
+
+/* =========================
+  PC Layout
+========================= */
+@media (min-width: 768px) {
+  /* FAQ */
+  .faq__list {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+}
+
+/* =========================
+  - Smartphone -
+========================= */
+@media (max-width: 767px) {
+  .faq__lead br {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* FAQ */
+  .faq-reveal .faq__q,
+  .faq-note-reveal {
+    opacity: 1;
+    translate: none;
+  }
+
+  .faq__item.faq-reveal::after {
+    transform: none;
+  }
+}
