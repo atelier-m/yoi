@@ -185,7 +185,7 @@
   background: url("../images/shippo-sphere.svg") center / contain no-repeat;
 
   opacity: 0.15;
-  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.4));
+  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.65));
   pointer-events: none;
   z-index: -1;
 }
@@ -202,7 +202,7 @@
   background: url("../images/shippo-sphere.svg") center / contain no-repeat;
 
   opacity: 0.15;
-  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.4));
+  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.65));
   pointer-events: none;
   z-index: -1;
 }
@@ -244,7 +244,7 @@
   background: url("../images/shippo-sphere.svg") center / contain no-repeat;
 
   opacity: 0.15;
-  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.4));
+  filter: drop-shadow(4px 6px 4px rgba(120, 95, 55, 0.65));
   pointer-events: none;
   z-index: -1;
 }
@@ -425,19 +425,10 @@
   position: relative;
   padding: 36px 40px;
 
-  border: 1px solid #c1b094;
+  border: 4px double #c1b094;
   border-radius: 0;
 
-  background: rgba(255, 250, 245, 0.72);
-}
-
-/* 内側の装飾枠 */
-.usage-item::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid #c1b094;
-  pointer-events: none;
+  background: transparent;
 }
 
 .usage-item__label {
@@ -475,42 +466,6 @@
   color: var(--navy) !important;
 }
 
-.fee-corner {
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  background: url("../images/fee-corner.svg") no-repeat center;
-  background-size: contain;
-  pointer-events: none;
-}
-
-/* 左上 */
-.fee-corner--tl {
-  top: 6px;
-  left: 6px;
-}
-
-/* 右上 */
-.fee-corner--tr {
-  top: 6px;
-  right: 6px;
-  transform: rotate(90deg);
-}
-
-/* 左下 */
-.fee-corner--bl {
-  bottom: 6px;
-  left: 6px;
-  transform: rotate(-90deg);
-}
-
-/* 右下 */
-.fee-corner--br {
-  bottom: 6px;
-  right: 6px;
-  transform: rotate(180deg);
-}
-
 /* =========================
   Additional Fee - Animation
 ========================= */
@@ -539,16 +494,6 @@
 }
 
 .usage-reveal.is-show::before {
-  opacity: 1;
-}
-
-/* 四隅の装飾 */
-.usage-reveal .fee-corner {
-  opacity: 0;
-  transition: opacity 1.2s ease 0.5s;
-}
-
-.usage-reveal.is-show .fee-corner {
   opacity: 1;
 }
 
@@ -583,7 +528,6 @@
 /* =========================
   08. 出張対応エリア・出張費
 ========================= */
-
 .area-detail {
   position: relative;
   overflow: hidden;
@@ -598,32 +542,39 @@
 /* =========================
   Area 装飾
 ========================= */
-
-.area-detail::before,
-.area-detail::after {
+.area-detail::before {
   content: "";
   position: absolute;
-  width: 320px;
-  aspect-ratio: 1;
+  top: 40px;
+  right: -60px;
 
+  width: 360px;
+  height: 240px;
+
+  background: url("../images/area-kasumi.webp") no-repeat center;
   background-size: contain;
-  background-repeat: no-repeat;
+
+  opacity: 0.3;
   pointer-events: none;
   z-index: 0;
 }
 
-/* 左上 */
-.area-detail::before {
-  top: 20px;
-  left: 0;
-  background-image: url("../images/area_top_left.webp");
-}
-
-/* 右下 */
+/* 左下の霞文様 */
 .area-detail::after {
-  right: -20px;
-  bottom: 0;
-  background-image: url("../images/area_bottom_right.webp");
+  content: "";
+  position: absolute;
+  bottom: 40px;
+  left: -60px;
+
+  width: 360px;
+  height: 240px;
+
+  background: url("../images/area-kasumi.webp") no-repeat center;
+  background-size: contain;
+
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* 導入文 */
@@ -868,7 +819,6 @@
 /* =========================
   Service Area - Animation
 ========================= */
-
 /* 背景の装飾 */
 .area-detail.area-detail-reveal::before,
 .area-detail.area-detail-reveal::after {
@@ -886,7 +836,7 @@
 
 .area-detail.area-detail-reveal.is-show::before,
 .area-detail.area-detail-reveal.is-show::after {
-  opacity: 1;
+  opacity: 0.3;
 }
 
 /* 導入文 */
@@ -1011,7 +961,63 @@
 }
 
 /* =========================
-  10. タブレット・PC：768px以上
+  PC：1024px以上
+========================= */
+@media (min-width: 1024px) {
+  .menu-item {
+    transition:
+      background 0.3s ease,
+      padding 0.3s ease;
+  }
+
+  .menu-item:hover {
+    padding-left: 22px;
+    padding-right: 22px;
+
+    background: rgba(255, 250, 245, 0.65);
+  }
+
+  .usage-item,
+  .area-detail__notice {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .usage-item:hover,
+  .area-detail__notice:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 20px 46px rgba(28, 47, 74, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* =========================
+  768px以上1023px以下のタブレット表示
+========================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Area 霞文様 */
+  .area-detail::before,
+  .area-detail::after {
+    width: 260px;
+    height: 174px;
+  }
+
+  .area-detail::before {
+    top: 20px;
+    right: -50px;
+  }
+
+  .area-detail::after {
+    bottom: 0;
+    left: -50px;
+  }
+}
+
+/* =========================
+  タブレット・PC：768px以上
 ========================= */
 
 /*  menu */
@@ -1065,7 +1071,7 @@
 }
 
 /* =========================
-  11. スマホ：767px以下
+  スマホ：767px以下
 ========================= */
 
 @media (max-width: 767px) {
@@ -1126,6 +1132,25 @@
   }
 
   /* Area */
+  /* 霞文様のサイズ調整 */
+  .area-detail::before,
+  .area-detail::after {
+    width: 180px;
+    height: 120px;
+  }
+
+  /* 右上 */
+  .area-detail::before {
+    top: 10px;
+    right: -40px;
+  }
+
+  /* 左下 */
+  .area-detail::after {
+    bottom: -30px;
+    left: -40px;
+  }
+
   .area-detail__lead {
     margin-bottom: 36px;
     font-size: 13px;
@@ -1138,22 +1163,6 @@
   .area-detail__content {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
-  }
-
-  /* Area 装飾：スマホ */
-  .area-detail::before,
-  .area-detail::after {
-    width: 150px;
-  }
-
-  .area-detail::before {
-    top: 10px;
-    left: -35px;
-  }
-
-  .area-detail::after {
-    right: -35px;
-    bottom: 10px;
   }
 
   .area-detail__map {
@@ -1203,41 +1212,6 @@
 }
 
 /* =========================
-  12. PC：1024px以上（ホバー）
-========================= */
-
-@media (min-width: 1024px) {
-  .menu-item {
-    transition:
-      background 0.3s ease,
-      padding 0.3s ease;
-  }
-
-  .menu-item:hover {
-    padding-left: 22px;
-    padding-right: 22px;
-
-    background: rgba(255, 250, 245, 0.65);
-  }
-
-  .usage-item,
-  .area-detail__notice {
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  .usage-item:hover,
-  .area-detail__notice:hover {
-    transform: translateY(-3px);
-
-    box-shadow:
-      0 20px 46px rgba(28, 47, 74, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-}
-
-/* =========================
    Accessibility
    Reduced Motion
 ========================= */
@@ -1277,8 +1251,6 @@
   }
 
   /* Service Area */
-  .area-detail.area-detail-reveal::before,
-  .area-detail.area-detail-reveal::after,
   .area-detail__lead.area-detail-content-reveal,
   .area-detail__map.area-detail-content-reveal img,
   .area-detail-heading-reveal,
