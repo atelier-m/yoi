@@ -1955,7 +1955,6 @@ main {
 /* =========================
   Voice - Animation
 ========================= */
-
 /* 中央の花の装飾 */
 .voice-head-reveal .voice__divider span {
   opacity: 0;
@@ -2111,25 +2110,6 @@ main {
   color: #c5a66b;
 }
 
-/* Reserve 装飾 */
-.reserve__divider {
-  display: none;
-}
-
-.reserve__divider::before,
-.reserve__divider::after {
-  content: "";
-  width: 56px;
-  height: 1px;
-  background: rgba(194, 170, 120, 0.55);
-}
-
-.reserve__divider span {
-  font-size: 13px;
-  color: rgba(194, 170, 120, 0.75);
-  line-height: 1;
-}
-
 .reserve__title {
   margin: 0;
   font-family: var(--font-serif);
@@ -2180,7 +2160,7 @@ main {
 }
 
 .reserve__info-note {
-  margin: 12px 0 0;
+  margin: 24px 0 0;
   font-size: 12px;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.8);
@@ -2188,7 +2168,7 @@ main {
 }
 
 .reserve__buttons {
-  margin: 40px auto 0;
+  margin: 24px auto 0;
   display: grid;
   gap: 18px;
   width: 100%;
@@ -2230,35 +2210,35 @@ main {
 /* =========================
   Reserve - Animation
 ========================= */
-
-/* 中央の花の装飾 */
-.reserve-reveal .reserve__divider span {
-  opacity: 0;
-  transition: opacity 1s ease 0.6s;
+/* 七宝文様・霞文様のフェードイン */
+.reserve:has(> .reserve-reveal.is-show)::before,
+.reserve:has(> .reserve-reveal.is-show)::after,
+.reserve-reveal.is-show::before,
+.reserve-reveal.is-show::after {
+  animation: reserve-decoration-fade 2.5s ease both;
 }
 
-.reserve-reveal.is-show .reserve__divider span {
-  opacity: 1;
+/* 右下の七宝文様・左下の霞文様 */
+.reserve:has(> .reserve-reveal.is-show)::after,
+.reserve-reveal.is-show::after {
+  animation-delay: 0.5s;
 }
 
-/* 左右のゴールドライン */
-.reserve-reveal .reserve__divider::before,
-.reserve-reveal .reserve__divider::after {
-  transform: scaleX(0);
-  transition: transform 1.4s ease 0.9s;
+/* 装飾の表示前 */
+@media (prefers-reduced-motion: no-preference) {
+  .reserve:has(> .reserve-reveal:not(.is-show))::before,
+  .reserve:has(> .reserve-reveal:not(.is-show))::after,
+  .reserve-reveal:not(.is-show)::before,
+  .reserve-reveal:not(.is-show)::after {
+    opacity: 0;
+  }
 }
 
-.reserve-reveal .reserve__divider::before {
-  transform-origin: right;
-}
-
-.reserve-reveal .reserve__divider::after {
-  transform-origin: left;
-}
-
-.reserve-reveal.is-show .reserve__divider::before,
-.reserve-reveal.is-show .reserve__divider::after {
-  transform: scaleX(1);
+/* フェードイン */
+@keyframes reserve-decoration-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ご予約の案内文 */
@@ -2269,6 +2249,23 @@ main {
 
 .reserve-reveal.is-show .reserve__text {
   opacity: 1;
+}
+
+/* 営業時間・お問い合わせ案内枠 */
+.reserve-reveal .reserve__info {
+  opacity: 0;
+  translate: 0 8px;
+
+  transition:
+    opacity 1.4s ease,
+    translate 1.4s ease;
+
+  transition-delay: 1.3s;
+}
+
+.reserve-reveal.is-show .reserve__info {
+  opacity: 1;
+  translate: 0 0;
 }
 
 /* ご予約・Instagramボタン */
@@ -2283,20 +2280,16 @@ main {
 
 /* LINEボタン */
 .reserve-reveal .reserve__btn--line {
-  transition-delay: 1.4s;
+  transition-delay: 1.5s;
 }
 
 /* Instagramボタン */
 .reserve-reveal .reserve__btn--instagram {
-  opacity: 1;
+  transition-delay: 1.8s;
 }
 
-.reserve-reveal.is-show .reserve__btn--line {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.reserve-reveal.is-show .reserve__btn--instagram {
+/* ボタンの表示 */
+.reserve-reveal.is-show .reserve__btn {
   opacity: 1;
   translate: 0 0;
 }
@@ -3543,23 +3536,21 @@ main {
     transition: none;
   }
 
-  /* Reserve */
-  .reserve-reveal .reserve__divider span,
+  /* Reserve - 背景装飾 */
+  .reserve:has(> .reserve-reveal)::before,
+  .reserve:has(> .reserve-reveal)::after,
+  .reserve-reveal::before,
+  .reserve-reveal::after {
+    animation: none !important;
+  }
+
+  /* Reserve - コンテンツ */
   .reserve-reveal .reserve__text,
+  .reserve-reveal .reserve__info,
   .reserve-reveal .reserve__btn,
   .reserve-reveal .reserve__note {
     opacity: 1;
     translate: none;
-  }
-
-  .reserve-reveal.is-show .reserve__btn--instagram {
-    opacity: 1;
-    translate: 0 0;
-  }
-
-  .reserve-reveal .reserve__divider::before,
-  .reserve-reveal .reserve__divider::after {
-    transform: none;
   }
 
   /* Footer */
