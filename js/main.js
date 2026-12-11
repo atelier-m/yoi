@@ -506,6 +506,32 @@ const reserveSection = document.querySelector("#reserve");
 const fixedLineButton = document.querySelector(".fixed-line");
 const siteHeader = document.querySelector(".site-header");
 
+/* =========================
+   TOP - Header Scroll
+========================= */
+
+const heroSection = document.querySelector("main > .hero");
+
+if (heroSection && siteHeader) {
+  function updateHeaderVisibility() {
+    const showPosition = heroSection.offsetHeight * 0.7;
+
+    siteHeader.classList.toggle(
+      "is-visible",
+      window.scrollY >= showPosition || menu.classList.contains("is-open"),
+    );
+  }
+
+  window.addEventListener("scroll", updateHeaderVisibility, {
+    passive: true,
+  });
+
+  window.addEventListener("resize", updateHeaderVisibility);
+  window.addEventListener("pageshow", updateHeaderVisibility);
+
+  updateHeaderVisibility();
+}
+
 if (reserveSection && fixedLineButton) {
   let isReserveVisible = false;
 

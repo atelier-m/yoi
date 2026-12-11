@@ -296,6 +296,13 @@ img {
     visibility 0.4s ease;
 }
 
+/* TOPページのヘッダー初期状態 */
+body:has(main > .hero) .site-header:not(.is-visible):not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Reserve表示時のヘッダー */
 .site-header.is-reserve-hidden:not(:focus-within) {
   opacity: 0;
@@ -523,6 +530,11 @@ img {
 ========================= */
 main {
   padding-top: 72px;
+}
+
+/* TOPページのみヘッダー分の余白をなくす */
+main:has(> .hero) {
+  padding-top: 0;
 }
 
 .subpage-main {
@@ -2844,7 +2856,7 @@ main {
 
   /* hero */
   .hero__image {
-    min-height: 52svh;
+    min-height: 75svh;
     background-position: center;
   }
 

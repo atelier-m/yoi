@@ -2,9 +2,8 @@
   Legal Pages
   Privacy Policy / Law
 ========================= */
-
 .policy-page {
-  background: var(--bg-main);
+  background: transparent;
   padding: 100px 0 120px;
 }
 
@@ -172,10 +171,42 @@
 }
 
 /* =========================
-  Legal Pages / Gradient OFF
+  Legal Pages - Background
 ========================= */
 
-/* 法律ページの背景グラデーションを解除 */
-.subpage-main {
-  background: var(--bg-main);
+/* プライバシーポリシー */
+.privacy-main {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(
+      circle at 100% 10%,
+      rgba(197, 166, 107, 0.27),
+      transparent 800px
+    ),
+    radial-gradient(
+      circle at 0% 50%,
+      rgba(197, 166, 107, 0.23),
+      transparent 650px
+    ),
+    radial-gradient(
+      circle at 100% 90%,
+      rgba(197, 166, 107, 0.27),
+      transparent 750px
+    );
+}
+
+/* 特定商取引法に基づく表記 */
+.law-main {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(
+      circle at 100% 20%,
+      rgba(197, 166, 107, 0.27),
+      transparent 800px
+    ),
+    radial-gradient(
+      circle at 0% 80%,
+      rgba(197, 166, 107, 0.23),
+      transparent 650px
+    );
 }

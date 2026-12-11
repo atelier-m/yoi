@@ -8,9 +8,25 @@
 /* =========================
   FAQ
 ========================= */
+.faq-main {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(
+      circle at 100% 20%,
+      rgba(197, 166, 107, 0.27),
+      transparent 800px
+    ),
+    radial-gradient(
+      circle at 0% 65%,
+      rgba(197, 166, 107, 0.23),
+      transparent 650px
+    );
+}
+
 .faq {
   position: relative;
   text-align: center;
+  background: transparent;
 }
 
 /* 導入文 */
