@@ -1377,12 +1377,12 @@ main:has(> .hero) {
 .style::after {
   content: "";
   position: absolute;
-  width: 250px;
+  width: 360px;
   aspect-ratio: 1;
   background-repeat: no-repeat;
   background-size: contain;
   pointer-events: none;
-  opacity: 0.4;
+  opacity: 0.3;
   z-index: 0;
 }
 
@@ -1390,14 +1390,14 @@ main:has(> .hero) {
 .style::before {
   top: 80px;
   left: 8%;
-  background-image: url("../images/style-line01.webp");
+  background-image: url("../images/kasumi.webp");
 }
 
 /* 右下 */
 .style::after {
   right: 8%;
   bottom: 55px;
-  background-image: url("../images/style-line02.webp");
+  background-image: url("../images/kasumi.webp");
 }
 
 .style > .container {
@@ -2158,7 +2158,7 @@ main:has(> .hero) {
   position: absolute;
   width: 360px;
   height: 240px;
-  background: url("../images/area-kasumi.webp") center / contain no-repeat;
+  background: url("../images/kasumi.webp") center / contain no-repeat;
   opacity: 0.25;
   pointer-events: none;
   z-index: -1;
@@ -2716,6 +2716,22 @@ main:has(> .hero) {
 
   .strength__title {
     font-size: 17px;
+  }
+
+  /* Style */
+  .style::before,
+  .style::after {
+    width: 220px;
+  }
+
+  .style::before {
+    top: 60px;
+    left: 3%;
+  }
+
+  .style::after {
+    right: 3%;
+    bottom: 40px;
   }
 
   /* 七宝文様 */
@@ -3407,18 +3423,18 @@ main:has(> .hero) {
   /* Style 装飾 */
   .style::before,
   .style::after {
-    width: 125px;
+    width: 160px;
     opacity: 0.3;
   }
 
   .style::before {
-    top: 30px;
-    left: 15px;
+    top: 20px;
+    left: 0;
   }
 
   .style::after {
-    right: 15px;
-    bottom: 25px;
+    right: 0;
+    bottom: -15px;
   }
 
   /* Style 背景装飾のアニメーション */
