@@ -2,13 +2,6 @@
   FAQ - Foundation
 ========================= */
 .faq-main {
-  background: var(--bg-main);
-}
-
-/* =========================
-  FAQ
-========================= */
-.faq-main {
   background-color: var(--bg-main);
   background-image:
     radial-gradient(
@@ -23,6 +16,9 @@
     );
 }
 
+/* =========================
+  FAQ
+========================= */
 .faq {
   position: relative;
   text-align: center;
@@ -63,8 +59,6 @@
 }
 
 .faq__q {
-  margin: 0 0 18px;
-
   font-family: var(--font-serif);
   font-size: clamp(16px, 2vw, 20px);
   line-height: 1.8;
@@ -91,7 +85,7 @@ summary.faq__q:focus:not(:focus-visible) {
 
 /* キーボード操作時のフォーカス枠 */
 summary.faq__q:focus-visible {
-  outline: 2px solid #b49765;
+  outline: 2px solid #80632f;
   outline-offset: 4px;
 }
 
@@ -109,7 +103,7 @@ summary.faq__q::after {
   right: 8px;
   width: 14px;
   height: 1px;
-  background: #b49765;
+  background: #80632f;
   transition: transform 0.3s ease;
 }
 
@@ -148,7 +142,7 @@ summary.faq__q::after {
 }
 
 .faq__a a:hover {
-  color: #b49765;
+  color: #80632f;
 }
 
 .faq__a a:focus-visible {
@@ -162,7 +156,7 @@ summary.faq__q::after {
   font-size: 14px;
   line-height: 2;
   letter-spacing: 0.05em;
-  color: var(--silver-deep);
+  color: var(--text-soft);
 }
 
 /* =========================

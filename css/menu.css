@@ -155,7 +155,7 @@
   font-size: 12px;
   letter-spacing: 0.18em;
 
-  color: #94743d;
+  color: #80632f;
 }
 
 .menu-heading__en::after {
@@ -740,8 +740,7 @@
   border: none;
 }
 
-.area-detail__list li,
-.area-detail__list li:last-child {
+.area-detail__list li {
   display: flex;
   align-items: center;
   justify-content: flex-start;

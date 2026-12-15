@@ -70,7 +70,6 @@ img {
 
 /* ネイビー背景でのフォーカス表示 */
 .reserve :focus-visible,
-.menu-cta :focus-visible,
 .lightbox :focus-visible {
   outline-color: #ffffff;
 }
@@ -486,8 +485,6 @@ body:has(main > .hero) .site-header:not(.is-visible):not(:focus-within) {
 
   background: var(--navy);
   color: #fff !important;
-
-  font-size: 14px;
   letter-spacing: 0.08em;
 
   box-shadow: 0 10px 24px rgba(28, 47, 74, 0.12);
@@ -552,12 +549,6 @@ main:has(> .hero) {
 /* =========================
   Hero
 ========================= */
-
-.hero {
-  overflow: hidden;
-  background: var(--bg-soft);
-}
-
 .hero {
   overflow: hidden;
   background:
@@ -593,8 +584,7 @@ main:has(> .hero) {
   font-family: var(--font-serif);
   font-size: 12px;
   letter-spacing: 0.18em;
-  color: var(--silver-deep);
-  opacity: 0.7;
+  color: var(--text-soft);
   text-align: center;
 }
 
@@ -995,7 +985,7 @@ main:has(> .hero) {
   font-size: 15px;
   font-style: italic;
   letter-spacing: 0.1em;
-  color: #92713c;
+  color: #80632f;
 }
 
 .menu-overview__en::before,
@@ -1152,7 +1142,7 @@ main:has(> .hero) {
   font-size: 15px;
   font-style: italic;
   letter-spacing: 0.12em;
-  color: #94743d;
+  color: #80632f;
 }
 
 /* 文章 */
@@ -1293,7 +1283,7 @@ main:has(> .hero) {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.18em;
-  color: #94743d;
+  color: #80632f;
 }
 
 /* 家紋 */
@@ -2669,22 +2659,10 @@ main:has(> .hero) {
 ========================= */
 /* タブレットのヘッダー調整 */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .header__inner {
-    width: calc(100% - 40px);
-  }
-
-  .header__nav {
-    gap: 16px;
-  }
-
   .header__logo,
   .header__cta {
     flex-shrink: 0;
     white-space: nowrap;
-  }
-
-  .header__cta {
-    padding: 12px 16px;
   }
 
   /* Strength */
@@ -2913,6 +2891,8 @@ main:has(> .hero) {
   /* 写真 */
   .concept__img {
     aspect-ratio: 4 / 5;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* 右側の文章エリア */
@@ -2983,15 +2963,6 @@ main:has(> .hero) {
     width: min(100% - 80px, 1200px);
   }
 
-  /* Style */
-  .style > .container {
-    width: min(100% - 80px, 1200px);
-  }
-
-  .style__gallery {
-    max-width: 1000px;
-    margin-inline: auto;
-  }
   /* service */
   .service__body {
     max-width: 768px;
@@ -3064,6 +3035,10 @@ main:has(> .hero) {
   }
 
   /* style */
+  .style > .container {
+    width: min(100% - 80px, 1200px);
+  }
+
   .style__lead,
   .style__text {
     text-align: center;
@@ -3074,6 +3049,8 @@ main:has(> .hero) {
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
     align-items: stretch;
+    max-width: 1000px;
+    margin-inline: auto;
   }
 
   .style__img,

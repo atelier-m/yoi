@@ -45,6 +45,7 @@ const observer = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-show");
+        observer.unobserve(entry.target);
       }
     });
   },
@@ -590,7 +591,7 @@ document.querySelectorAll(".hero__title > span").forEach((line, lineIndex) => {
 });
 
 /* =========================
-   Guide Page - Animation
+   Flow / FAQ - Animation
 ========================= */
 // Flow 番号と縦ラインの連続アニメーション
 const flowList = document.querySelector(".flow__list");
