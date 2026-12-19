@@ -385,6 +385,14 @@
   object-fit: cover;
 }
 
+/* 大人の着付け：写真2枚のレイアウト */
+.menu-layout__gallery {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
 /* 子供：写真を左側に */
 .menu-layout--children {
   grid-template-columns: 280px minmax(0, 1fr);
@@ -455,6 +463,9 @@
 
 /* 追加料金 */
 .usage-list {
+  display: grid;
+  gap: 24px;
+
   max-width: 620px;
   margin-inline: auto;
 }
@@ -487,6 +498,11 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+}
+
+/* 追加料金が複数ある場合の行間 */
+.usage-item__detail + .usage-item__detail {
+  margin-top: 12px;
 }
 
 .usage-item__detail p {
@@ -1095,6 +1111,21 @@
     max-width: 720px;
     padding: 26px 30px;
   }
+
+  .menu-layout__gallery {
+    align-self: stretch;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    contain: size;
+  }
+
+  .menu-layout__gallery .menu-layout__image {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .menu-layout__gallery .menu-layout__image img {
+    object-position: center 25%;
+  }
 }
 
 /* =========================
@@ -1152,6 +1183,19 @@
     width: min(100%, 280px);
     aspect-ratio: 3 / 4;
     margin-inline: auto;
+  }
+
+  /* 大人の着付け：写真を横並びに */
+  .menu-layout__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    order: 1;
+  }
+
+  .menu-layout__gallery .menu-layout__image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    order: 0;
   }
 
   .menu-list {
