@@ -473,36 +473,12 @@ body:has(main > .hero) .site-header:not(.is-visible):not(:focus-within) {
   gap: 18px;
 }
 
-.header__line-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: min(100%, 280px);
-  min-height: 54px;
-
-  border-radius: 999px;
-
-  background: var(--navy);
-  color: #fff !important;
-  letter-spacing: 0.08em;
-
-  box-shadow: 0 10px 24px rgba(28, 47, 74, 0.12);
-}
-
-.header__nav .header__line-btn {
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-}
-
-/* Instagramボタン */
+/* ナビゲーション内のSNSボタン */
+.header__nav .header__line-btn,
 .header__nav .header__sns-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
   width: min(100%, 280px);
   min-height: 54px;
@@ -510,12 +486,19 @@ body:has(main > .hero) .site-header:not(.is-visible):not(:focus-within) {
   border-radius: 999px;
   background: var(--navy);
   color: #fff;
-
-  font-family: var(--font-serif);
   font-size: 13px;
-  letter-spacing: 0.08em;
 
   box-shadow: 0 10px 24px rgba(28, 47, 74, 0.12);
+}
+
+.header__nav .header__line-btn:hover,
+.header__nav .header__sns-link:hover {
+  color: #fff;
+}
+
+/* Instagramボタン */
+.header__nav .header__sns-link {
+  gap: 10px;
 }
 
 .header__cta {
@@ -2757,90 +2740,6 @@ main:has(> .hero) {
     padding-top: var(--section-space);
   }
 
-  /* header */
-  .header__toggle {
-    display: none;
-  }
-
-  .site-header {
-    display: flex;
-    align-items: center;
-  }
-
-  .header__inner {
-    width: min(100% - 80px, 768px);
-  }
-
-  .header__nav {
-    position: static;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 32px;
-
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-
-    padding: 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-  }
-
-  .header__nav a {
-    color: var(--navy);
-    font-family: var(--font-serif);
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    position: relative;
-    opacity: 0.88;
-  }
-
-  .header__nav a::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -6px;
-    width: 0;
-    height: 1px;
-    background: currentColor;
-    transform: translateX(-50%);
-    transition: width 0.3s ease;
-    opacity: 1;
-  }
-
-  .header__nav a:hover::after {
-    width: 100%;
-  }
-
-  .header__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 12px 22px;
-    border-radius: 999px;
-
-    background: var(--navy);
-    color: #fff;
-
-    font-size: 13px;
-    letter-spacing: 0.08em;
-
-    transition: 0.3s ease;
-  }
-
-  .header__cta:hover {
-    background: #243a59;
-    transform: translateY(-1px);
-  }
-
-  .header__sns {
-    display: none;
-  }
-
   .subpage-main {
     padding-top: 140px;
   }
@@ -3197,6 +3096,81 @@ main:has(> .hero) {
 
 /* Service - PC */
 @media (min-width: 1024px) {
+  /* header */
+  .header__toggle {
+    display: none;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+  }
+
+  .header__inner {
+    width: min(100% - 80px, 768px);
+  }
+
+  .header__nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .header__nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+    opacity: 1;
+  }
+
+  .header__nav a:hover::after {
+    width: 100%;
+  }
+
+  .header__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 22px;
+    border-radius: 999px;
+
+    background: var(--navy);
+    color: #fff;
+
+    font-size: 13px;
+    letter-spacing: 0.08em;
+
+    transition: 0.3s ease;
+  }
+
+  .header__cta:hover {
+    background: #243a59;
+    transform: translateY(-1px);
+  }
+
+  .header__sns {
+    display: none;
+  }
+
   .service__body {
     max-width: 828px;
     grid-template-columns: 1fr 400px;
@@ -3541,7 +3515,7 @@ main:has(> .hero) {
   画面の高さが狭い場合のナビゲーション
 ========================= */
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .header__nav {
     max-height: calc(100dvh - 72px);
     overflow-y: auto;

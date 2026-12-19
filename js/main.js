@@ -2,40 +2,86 @@
 const toggle = document.getElementById("menu-toggle");
 const menu = document.getElementById("header-nav");
 
-// メニューの開閉状態を更新
-function setMenuState(isOpen) {
+const compactNav = window.matchMedia("(max-width: 1023px)");
+
+// PC版のナビゲーションの配置位置を保持
+const desktopNavNext = menu.nextElementSibling;
+
+const menuIsOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+// メニューの開閉とアクセシビリティ制御
+function setMenuState(isOpen, returnFocus = false) {
   toggle.classList.toggle("is-open", isOpen);
   menu.classList.toggle("is-open", isOpen);
+
+  menu.inert = compactNav.matches && !isOpen;
 
   toggle.setAttribute("aria-expanded", String(isOpen));
   toggle.setAttribute(
     "aria-label",
     isOpen ? "メニューを閉じる" : "メニューを開く",
   );
+
+  if (returnFocus && compactNav.matches) {
+    toggle.focus({ preventScroll: true });
+  }
 }
 
-// 初期状態
-setMenuState(false);
+// 画面サイズ変更時の表示制御
+function syncBreakpoints() {
+  setMenuState(false);
+
+  toggle.hidden = !compactNav.matches;
+
+  // スマホでは開閉ボタンの後にナビを配置
+  if (compactNav.matches) {
+    if (toggle.nextElementSibling !== menu) {
+      toggle.after(menu);
+    }
+  } else {
+    // PC・タブレットでは元の配置に戻す
+    if (desktopNavNext && menu.nextElementSibling !== desktopNavNext) {
+      desktopNavNext.before(menu);
+    }
+  }
+}
 
 // ハンバーガーボタンで開閉
 toggle.addEventListener("click", () => {
-  setMenuState(!menu.classList.contains("is-open"));
+  if (!compactNav.matches) return;
+
+  setMenuState(!menuIsOpen());
+
+  toggle.focus({ preventScroll: true });
 });
 
-// リンク選択時に閉じる
-menu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
+// ナビゲーション選択時に閉じる
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a") && menuIsOpen()) {
     setMenuState(false);
-  });
-});
-
-// Escキーでハンバーガーメニューを閉じる
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.classList.contains("is-open")) {
-    setMenuState(false);
-    toggle.focus();
   }
 });
+
+// メニュー外のクリックで閉じる
+document.addEventListener("click", (event) => {
+  if (menuIsOpen() && !toggle.closest(".site-header").contains(event.target)) {
+    setMenuState(false);
+  }
+});
+
+// Escキーで閉じる
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuIsOpen()) {
+    event.preventDefault();
+    setMenuState(false, true);
+  }
+});
+
+// 画面幅変更時の監視
+compactNav.addEventListener("change", syncBreakpoints);
+
+// 初期状態
+syncBreakpoints();
 
 // Strength スクロール表示
 const strengthItems = document.querySelectorAll(".strength__item");
