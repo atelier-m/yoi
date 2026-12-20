@@ -545,78 +545,107 @@ if (voiceTrack && voiceCards.length && voiceDots.length) {
 }
 
 /* =========================
-   Fixed LINE / Reserve
+   Header / Fixed LINE
+   表示・アクセシビリティ制御
 ========================= */
 
 const reserveSection = document.querySelector("#reserve");
-
 const fixedLineButton = document.querySelector(".fixed-line");
 const siteHeader = document.querySelector(".site-header");
-
-/* =========================
-   TOP - Header Scroll
-========================= */
-
 const heroSection = document.querySelector("main > .hero");
 
-if (heroSection && siteHeader) {
-  function updateHeaderVisibility() {
-    const showPosition = heroSection.offsetHeight * 0.7;
+let keyboardNavigation = false;
+let visibilityFrame = 0;
 
-    siteHeader.classList.toggle(
-      "is-visible",
-      window.scrollY >= showPosition || menu.classList.contains("is-open"),
-    );
+// ヘッダー・固定LINEの表示状態を更新
+function updateVisibility() {
+  visibilityFrame = 0;
+
+  const heroPassed =
+    !heroSection || window.scrollY >= heroSection.offsetHeight * 0.7;
+
+  const reserveRect = reserveSection?.getBoundingClientRect();
+
+  const isReserveVisible =
+    reserveRect &&
+    reserveRect.top < window.innerHeight &&
+    reserveRect.bottom > 0;
+
+  const showHeader =
+    (heroPassed && !isReserveVisible) ||
+    keyboardNavigation ||
+    menuIsOpen() ||
+    siteHeader.contains(document.activeElement);
+
+  siteHeader.classList.toggle("is-hidden", !showHeader);
+  siteHeader.inert = !showHeader;
+
+  // 固定LINEボタン
+  if (fixedLineButton) {
+    const showFixedLine =
+      window.scrollY > 200 && !isReserveVisible && !menuIsOpen();
+
+    fixedLineButton.classList.toggle("is-hidden", !showFixedLine);
+
+    fixedLineButton.inert = !showFixedLine;
   }
-
-  window.addEventListener("scroll", updateHeaderVisibility, {
-    passive: true,
-  });
-
-  window.addEventListener("resize", updateHeaderVisibility);
-  window.addEventListener("pageshow", updateHeaderVisibility);
-
-  updateHeaderVisibility();
 }
 
-if (reserveSection && fixedLineButton) {
-  let isReserveVisible = false;
+// 描画タイミングに合わせて更新
+function scheduleVisibilityUpdate() {
+  if (!visibilityFrame) {
+    visibilityFrame = window.requestAnimationFrame(updateVisibility);
+  }
+}
 
-  // 固定ボタンの表示状態を更新
-  function updateFixedLine() {
-    const hasScrolled = window.scrollY > 200;
+// キーボード操作時はヘッダーを表示
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
 
-    fixedLineButton.classList.toggle(
-      "is-hidden",
-      !hasScrolled || isReserveVisible,
-    );
+  if (document.querySelector(".lightbox.is-open")) return;
+
+  keyboardNavigation = true;
+
+  if (visibilityFrame) {
+    window.cancelAnimationFrame(visibilityFrame);
   }
 
-  // Reserveに入ったら非表示
-  const reserveObserver = new IntersectionObserver(
-    (entries) => {
-      isReserveVisible = entries[0].isIntersecting;
-      updateFixedLine();
+  updateVisibility();
+});
 
-      if (siteHeader && reserveSection.id === "reserve") {
-        siteHeader.classList.toggle("is-reserve-hidden", isReserveVisible);
-      }
-    },
-    {
-      threshold: 0,
-    },
-  );
+// マウス・タッチ操作に戻った場合
+document.addEventListener("pointerdown", (event) => {
+  if (!siteHeader.contains(event.target)) {
+    keyboardNavigation = false;
+    scheduleVisibilityUpdate();
+  }
+});
 
-  reserveObserver.observe(reserveSection);
+// メニュー開閉時・フォーカス移動時
+document.addEventListener("click", scheduleVisibilityUpdate);
+document.addEventListener("focusin", scheduleVisibilityUpdate);
+document.addEventListener("focusout", scheduleVisibilityUpdate);
 
-  // スクロール位置を監視
-  window.addEventListener("scroll", updateFixedLine, {
-    passive: true,
-  });
+compactNav.addEventListener("change", scheduleVisibilityUpdate);
 
-  // ページ読み込み時にも判定
-  updateFixedLine();
+// スクロール・画面サイズ変更
+window.addEventListener("scroll", scheduleVisibilityUpdate, {
+  passive: true,
+});
+
+window.addEventListener("resize", scheduleVisibilityUpdate);
+window.addEventListener("load", scheduleVisibilityUpdate);
+window.addEventListener("pageshow", scheduleVisibilityUpdate);
+
+// コンテンツの高さが変化した場合
+if ("ResizeObserver" in window) {
+  const visibilityObserver = new ResizeObserver(scheduleVisibilityUpdate);
+
+  visibilityObserver.observe(document.body);
 }
+
+// 初期状態
+updateVisibility();
 
 // ヒーロータイトルの一文字ずつ表示
 document.querySelectorAll(".hero__title > span").forEach((line, lineIndex) => {

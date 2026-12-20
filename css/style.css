@@ -295,16 +295,14 @@ img {
     visibility 0.4s ease;
 }
 
-/* TOPページのヘッダー初期状態 */
-body:has(main > .hero) .site-header:not(.is-visible):not(:focus-within) {
+/* ヘッダー非表示時 */
+.site-header.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-/* Reserve表示時のヘッダー */
-.site-header.is-reserve-hidden:not(:focus-within) {
-  opacity: 0;
+.site-header.is-hidden .header__nav {
   visibility: hidden;
   pointer-events: none;
 }
